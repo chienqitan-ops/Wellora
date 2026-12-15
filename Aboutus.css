@@ -1,0 +1,538 @@
+@charset "utf-8";
+
+:root {
+  --cream: #fbf9e6;
+  --olive: #606c38;
+  --dark: #283618;
+  --light: #fefae0;
+  --muted: #e3e5d5;
+  --serif: "Lora", Georgia, serif;
+  --sans: "Plus Jakarta Sans", Arial, sans-serif;
+  --guide-button-size: 19px;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--dark);
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.btn {
+  font-family: var(--serif);
+}
+
+main section[id] {
+  scroll-margin-top: 6rem;
+}
+
+.about-hero {
+  min-height: clamp(360px, 38vw, 500px);
+  background-color: #20251b;
+}
+
+.about-hero-photo {
+  object-position: center;
+  filter: brightness(0.42);
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --guide-button-size: 17px;
+  }
+
+  .about-hero {
+    min-height: clamp(440px, 140vw, 600px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  :root {
+    --guide-button-size: 18px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .navbar-brand img {
+    max-width: 120px;
+    height: auto;
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 0.875rem;
+    padding-inline: 0.35rem;
+    white-space: nowrap;
+  }
+}
+
+/* Buttons */
+.btn-wellora,
+.btn-cream,
+.btn-outline-wellora {
+  --bs-btn-border-radius: 12px;
+  --bs-btn-font-weight: 600;
+  --bs-btn-font-size: var(--guide-button-size);
+  --bs-btn-line-height: 1.5;
+  --bs-btn-padding-y: 8px;
+  --bs-btn-padding-x: 24px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 252px;
+  max-width: 100%;
+  min-height: 44px;
+}
+
+.btn-wellora {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--olive);
+  --bs-btn-border-color: var(--olive);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--dark);
+  --bs-btn-hover-border-color: var(--dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--dark);
+  --bs-btn-active-border-color: var(--dark);
+}
+
+.btn-cream {
+  --bs-btn-color: var(--dark);
+  --bs-btn-bg: var(--light);
+  --bs-btn-border-color: var(--light);
+  --bs-btn-hover-color: var(--dark);
+  --bs-btn-hover-bg: var(--muted);
+  --bs-btn-hover-border-color: var(--muted);
+  --bs-btn-active-color: var(--dark);
+  --bs-btn-active-bg: var(--muted);
+  --bs-btn-active-border-color: var(--muted);
+}
+
+.btn-outline-wellora {
+  --bs-btn-color: var(--dark);
+  --bs-btn-border-color: var(--olive);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--olive);
+  --bs-btn-hover-border-color: var(--olive);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--dark);
+  --bs-btn-active-border-color: var(--dark);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  main .btn {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  main .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(40, 54, 24, 0.2);
+  }
+}
+
+.navbar-nav .nav-link.active {
+  color: var(--dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Sticky navigation */
+.navbar.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background-color: var(--cream);
+}
+
+.navbar .offcanvas {
+  background-color: var(--cream);
+}
+
+/* Navigation dropdowns */
+.navbar .dropdown-menu {
+  --bs-dropdown-bg: var(--cream);
+  --bs-dropdown-border-color: rgba(96, 108, 56, 0.25);
+  --bs-dropdown-border-radius: 10px;
+  --bs-dropdown-padding-x: 6px;
+  --bs-dropdown-padding-y: 6px;
+  --bs-dropdown-link-color: var(--dark);
+  --bs-dropdown-link-hover-color: var(--dark);
+  --bs-dropdown-link-hover-bg: var(--muted);
+  --bs-dropdown-link-active-color: var(--light);
+  --bs-dropdown-link-active-bg: var(--olive);
+}
+
+.navbar .dropdown-item {
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  white-space: normal;
+}
+
+.navbar .dropdown-toggle::after {
+  margin-left: 6px;
+}
+
+.navbar .dropdown-toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 992px) {
+  .navbar .dropdown-menu {
+    min-width: 220px;
+    box-shadow: 0 8px 20px rgba(40, 54, 24, 0.14);
+  }
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(var(--olive), var(--dark));
+  color: var(--light);
+  font-family: var(--serif);
+}
+
+.footer li + li {
+  margin-top: 0.5rem;
+}
+
+.footer a {
+  color: var(--light);
+  text-decoration: none;
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.copyright {
+  color: var(--muted);
+}
+
+/* About Us layout */
+.about-page {
+  --about-section-gap: clamp(4rem, 6vw, 5rem);
+  gap: var(--about-section-gap);
+  padding-bottom: var(--about-section-gap);
+}
+
+.about-page img[hidden] {
+  display: none !important;
+}
+
+.about-page .ratio {
+  background-color: var(--muted);
+}
+
+.about-page .about-kitchen-frame {
+  background-color: var(--dark);
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .about-hero {
+    min-height: clamp(400px, 53vw, 500px);
+  }
+}
+
+.about-hero-intro {
+  max-width: 32ch;
+}
+
+/* Account for the row's vertical gutter so the visible gap stays at 24px. */
+.about-vision {
+  margin-top: calc(1.5rem - var(--bs-gutter-y));
+}
+
+.about-story-photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.about-story-photo {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+}
+
+.about-story-copy,
+.about-kitchen-label,
+.about-kitchen-stats,
+.about-team-role {
+  font-family: var(--serif);
+}
+
+.about-offer {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--muted);
+  color: var(--dark);
+  text-align: center;
+  text-decoration: none;
+}
+
+.about-offer:hover,
+a.about-offer:focus-visible {
+  color: var(--dark);
+  text-decoration: none;
+  background-color: var(--light);
+  box-shadow: 0 8px 18px rgba(40, 54, 24, 0.15);
+}
+
+a.about-offer:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about-offer {
+    transition:
+      translate 280ms ease,
+      box-shadow 280ms ease,
+      background-color 280ms ease;
+  }
+
+  .about-offer:hover {
+    translate: 0 -4px;
+  }
+}
+
+.about-offer-frame {
+  --bs-aspect-ratio: calc(2 / 3 * 100%);
+}
+
+.about-offer h3 {
+  padding: 0.75rem 0.5rem;
+  line-height: 1.4;
+}
+
+.about-offer i {
+  margin-inline-end: 0.4rem;
+}
+
+.about-standard {
+  display: grid;
+  align-content: center;
+  min-height: clamp(110px, 13vw, 185px);
+  border-radius: 6px;
+  box-shadow: 2px 3px 4px rgba(40, 54, 24, 0.25);
+}
+
+.about-kitchen {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.about-kitchen-panel {
+  background-color: #81895e;
+  color: var(--light);
+}
+
+.about-kitchen-frame {
+  --bs-aspect-ratio: 40%;
+  background: var(--dark);
+}
+
+.about-kitchen-frame img {
+  object-position: center 56%;
+  filter: brightness(0.8);
+}
+
+@media (min-width: 1200px) {
+  .about-kitchen-frame {
+    --bs-aspect-ratio: 29.5%;
+  }
+}
+
+.about-kitchen-label,
+.about-team-role {
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+
+.about-kitchen-stats {
+  border-top: 1px solid rgba(40, 54, 24, 0.35);
+}
+
+.about-kitchen-stats > div {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.about-kitchen-copy {
+  padding: clamp(0.5rem, 1.2vw, 1rem) clamp(0.75rem, 1.4vw, 1.25rem) clamp(1.5rem, 4vw, 3.5rem);
+  line-height: 1.4;
+}
+
+.about-kitchen-stats > div {
+  padding: clamp(1rem, 2.5vw, 2.5rem) 0.5rem;
+}
+
+.about-kitchen-stats dd {
+  grid-row: 1;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.about-kitchen-stats dt {
+  grid-row: 2;
+  font-weight: 400;
+}
+
+.about-team-card {
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border-radius: 8px;
+  background: #aeb18c;
+  color: var(--dark);
+}
+
+.about-team-card .about-team-role {
+  line-height: 1.35;
+}
+
+.about-team-card p:last-child {
+  line-height: 1.45;
+}
+
+.about-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(80px, 34%, 144px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--cream);
+  font: 600 1.3rem var(--serif);
+}
+
+.about-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 767.98px) {
+  .about-story-copy {
+    font-size: 1rem;
+  }
+
+  .about-team-card {
+    padding-block: 1.5rem;
+  }
+
+  .about-kitchen-frame {
+    --bs-aspect-ratio: 112%;
+  }
+
+  .about-kitchen-stats dt {
+    font-size: 0.75rem;
+  }
+}
+
+.navbar .nav-split .nav-section-link {
+  padding-inline-end: 0;
+}
+.navbar .nav-split .dropdown-toggle {
+  min-width: 32px;
+  min-height: 40px;
+  padding-inline: 0.35rem;
+}
+.navbar .nav-split .dropdown-toggle::after {
+  margin: 0;
+}
+
+@media (max-width: 991.98px) {
+  .navbar .nav-split .dropdown-menu {
+    flex-basis: 100%;
+  }
+}
+
+/* Keep sideways scroll entrances inside the page without creating a scroll container. */
+main {
+  overflow-x: clip;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about-offer-frame img {
+    transition:
+      transform 420ms ease,
+      filter 420ms ease;
+  }
+
+  .about-offer:hover .about-offer-frame img {
+    transform: scale(1.06);
+    filter: saturate(1.12);
+  }
+
+  .about-standard,
+  .about-team-card {
+    transition:
+      translate 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .about-standard:hover,
+  .about-team-card:hover {
+    translate: 0 -4px;
+    box-shadow: 0 8px 18px rgba(40, 54, 24, 0.15);
+  }
+}
+
+main [data-aos].aos-instant {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.footer [data-aos].aos-instant {
+  transition: none !important;
+}
+
+.footer {
+  font-size: 14px;
+}
+
+.footer .footer-title {
+  font-size: 15px;
+}
+
+.footer .footer-brand {
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.footer-social a {
+  display: inline-grid;
+  min-width: 24px;
+  min-height: 24px;
+  place-items: center;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 767.98px) {
+  .footer {
+    font-size: 13px;
+  }
+  .footer .footer-title {
+    font-size: 14px;
+  }
+}

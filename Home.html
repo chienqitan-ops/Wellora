@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Wellora</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&amp;family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+            rel="stylesheet" />
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+        <link rel="stylesheet" href="Homestyle.css" />
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg py-3" aria-label="Main navigation">
+            <div class="container px-3 px-md-4">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fst-italic" href="Home.html">
+                    <img src="wellora-logo.svg" width="49" height="36" alt="" />
+                    WELLORA
+                </a>
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#mainMenu"
+                    aria-controls="mainMenu"
+                    aria-label="Open navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="offcanvas offcanvas-end" id="mainMenu" tabindex="-1" aria-labelledby="menuTitle">
+                    <div class="offcanvas-header">
+                        <h2 class="offcanvas-title h5" id="menuTitle">Menu</h2>
+                        <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <div class="offcanvas-body align-items-lg-center">
+                        <ul class="navbar-nav mx-lg-auto gap-lg-2 gap-xl-4">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="Home.html" aria-current="page">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="aboutus.html">About Us</a>
+                            </li>
+                            <li class="nav-item dropdown nav-split d-flex flex-wrap align-items-center">
+                                <a class="nav-link nav-section-link" href="healthyguide.html">Healthy Guide</a>
+                                <button
+                                    class="nav-link dropdown-toggle dropdown-toggle-split d-inline-flex align-items-center justify-content-center"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    aria-controls="guideLinks"
+                                    aria-label="Healthy Guide submenu"></button>
+                                <ul class="dropdown-menu" id="guideLinks">
+                                    <li><a class="dropdown-item" href="healthyrecipes.html">Healthy Recipes</a></li>
+                                    <li><a class="dropdown-item" href="mealplanner.html">Weekly Meal Planner</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown nav-split d-flex flex-wrap align-items-center">
+                                <a class="nav-link nav-section-link" href="services.html">Our Services</a>
+                                <button
+                                    class="nav-link dropdown-toggle dropdown-toggle-split d-inline-flex align-items-center justify-content-center"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    aria-controls="servicesLinks"
+                                    aria-label="Our Services submenu"></button>
+                                <ul class="dropdown-menu" id="servicesLinks">
+                                    <li>
+                                        <a class="dropdown-item" href="consultation.html"
+                                            >Consultation</a
+                                        >
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="blog.html">Blog</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="contact.html">Contact Us</a>
+                            </li>
+                        </ul>
+
+                        <a
+                            class="nav-link d-flex align-items-center gap-2 p-2 mt-2 mt-lg-0"
+                            href="#"
+                            aria-label="Search">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <span class="d-lg-none">Search</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="home-content">
+            <div class="content">
+                <section class="hero">
+                    <div class="container hero-content">
+                        <div class="row justify-content-center">
+                            <div class="col-md-9 col-lg-7" data-aos="fade" data-aos-offset="0">
+                                <h1 class="display-5 fw-bold mb-3">LIVE WELL, EAT WELL</h1>
+                                <p class="mb-4">
+                                    Discover nutritious recipes and personalized meal plans for a healthier, more
+                                    balanced life.
+                                </p>
+                                <div class="hero-buttons">
+                                    <a href="mealplanner.html" class="btn btn-wellora">Build Your Plan</a>
+                                    <a href="mealplanner.html" class="btn btn-cream">View Weekly Menu</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="journey-section">
+                <div class="container px-3 px-md-4">
+                    <div class="journey-header" data-aos="fade-right">
+                        <h2 class="journey-title">Start Your Wellness Journey</h2>
+                        <p class="journey-subtitle">
+                            Simple tools and guides to help you eat better, stay active and feel healthier.
+                        </p>
+                    </div>
+
+                    <div class="journey-grid row row-cols-1 row-cols-md-4 g-3">
+                        <div class="col" data-aos="fade-up" data-aos-delay="0">
+                            <a href="healthyguide.html" class="journey-card h-100">
+                                <div class="journey-card-img">
+                                    <img src="img/Home%20Img2%20New.jpg" alt="Healthy Guide" />
+                                </div>
+                                <div class="journey-card-body">
+                                    <div class="journey-card-head">
+                                        <i class="fa-solid fa-utensils"></i>
+                                        <span>Healthy Guide</span>
+                                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                                    </div>
+                                    <p class="journey-card-desc">Nutrition tips and healthy recipes</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col" data-aos="fade-up" data-aos-delay="100">
+                            <a href="mealplanner.html" class="journey-card h-100">
+                                <div class="journey-card-img">
+                                    <img src="img/Home%20Img%203%20New.jpeg" alt="Wellness Planner" />
+                                </div>
+                                <div class="journey-card-body">
+                                    <div class="journey-card-head">
+                                        <i class="fa-regular fa-calendar"></i>
+                                        <span>Wellness Planner</span>
+                                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                                    </div>
+                                    <p class="journey-card-desc">Create your personalized meal and workout plan</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col" data-aos="fade-up" data-aos-delay="200">
+                            <a href="blog.html" class="journey-card h-100">
+                                <div class="journey-card-img">
+                                    <img src="img/Home%20Img4%20New.jpeg" alt="Blog" />
+                                </div>
+                                <div class="journey-card-body">
+                                    <div class="journey-card-head">
+                                        <i class="fa-solid fa-dumbbell"></i>
+                                        <span>Blog</span>
+                                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                                    </div>
+                                    <p class="journey-card-desc">
+                                        Tips, articles and inspiration for a healthy lifestyle
+                                    </p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col" data-aos="fade-up" data-aos-delay="300">
+                            <a href="consultation.html" class="journey-card h-100">
+                                <div class="journey-card-img">
+                                    <img src="img/Home%20Img%205%20New.jpeg" alt="Consultation" />
+                                </div>
+                                <div class="journey-card-body">
+                                    <div class="journey-card-head">
+                                        <i class="fa-solid fa-user"></i>
+                                        <span>Consultation</span>
+                                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                                    </div>
+                                    <p class="journey-card-desc">Get guidance from nutrition professionals</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="recipes-section">
+                <div class="container px-3 px-md-4">
+                    <div class="recipes-header" data-aos="fade-right">
+                        <h2 class="recipes-title">Popular Healthy Recipes</h2>
+                    </div>
+
+                    <div class="recipes-grid row row-cols-1 row-cols-md-4 g-3">
+                        <div class="col" data-aos="zoom-in-up" data-aos-delay="0">
+                            <a href="#" class="recipe-card h-100">
+                                <div class="recipe-card-img">
+                                    <img src="img/Recipes%20Img%206.png" alt="Grilled Chicken Salad" />
+                                </div>
+                                <div class="recipe-card-body">
+                                    <h3 class="recipe-card-title">Grilled Chicken Salad</h3>
+                                    <div class="recipe-card-meta">
+                                        <span><i class="fa-regular fa-clock"></i> 15mins</span>
+                                        <span><i class="fa-solid fa-fire"></i> 280kcal</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col" data-aos="zoom-in-up" data-aos-delay="100">
+                            <a href="#" class="recipe-card h-100">
+                                <div class="recipe-card-img">
+                                    <img src="img/Recipes%20Img%207.png" alt="Avocado Egg Toast" />
+                                </div>
+                                <div class="recipe-card-body">
+                                    <h3 class="recipe-card-title">Avocado Egg Toast</h3>
+                                    <div class="recipe-card-meta">
+                                        <span><i class="fa-regular fa-clock"></i> 10mins</span>
+                                        <span><i class="fa-solid fa-fire"></i> 310kcal</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col" data-aos="zoom-in-up" data-aos-delay="200">
+                            <a href="#" class="recipe-card h-100">
+                                <div class="recipe-card-img">
+                                    <img src="Img/Recipes%20Img%208.png" alt="Baked Salmon & Veggies" />
+                                </div>
+                                <div class="recipe-card-body">
+                                    <h3 class="recipe-card-title">Baked Salmon & Veggies</h3>
+                                    <div class="recipe-card-meta">
+                                        <span><i class="fa-regular fa-clock"></i> 35mins</span>
+                                        <span><i class="fa-solid fa-fire"></i> 450kcal</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col" data-aos="zoom-in-up" data-aos-delay="300">
+                            <a href="#" class="recipe-card h-100">
+                                <div class="recipe-card-img">
+                                    <img src="img/Recipes%20Img%209.png" alt="Greek Yogurt Bowl" />
+                                </div>
+                                <div class="recipe-card-body">
+                                    <h3 class="recipe-card-title">Greek Yogurt Bowl</h3>
+                                    <div class="recipe-card-meta">
+                                        <span><i class="fa-regular fa-clock"></i> 5mins</span>
+                                        <span><i class="fa-solid fa-fire"></i> 280kcal</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="recipes-more">
+                    <a href="healthyrecipes.html" class="btn btn-outline-wellora">View All Recipes</a>
+                </div>
+            </section>
+
+            <section class="habits-banner">
+                <img src="Img/Home%20Img%2010.jpg" alt="Build Healthier Habits" class="habits-bg" />
+                <div class="container px-3 px-md-4" data-aos="fade-up">
+                    <h2>Build Healthier<br />Habits, Naturally</h2>
+                    <p>Simple, practical and sustainable ways to improve your diet, energy and overall well-being.</p>
+                </div>
+            </section>
+
+            <section id="latest-articles" class="articles-section">
+                <div class="container px-3 px-md-4">
+                    <h2 class="articles-title" data-aos="fade-right">Latest Articles</h2>
+
+                    <div class="articles-grid">
+                        <a
+                            href="balanced-nutrition.html"
+                            class="article-card"
+                            data-article-dialog="balanced-nutrition"
+                            aria-haspopup="dialog"
+                            aria-label="Read A Guide to Balanced Nutrition"
+                            data-aos="fade-up"
+                            data-aos-delay="0">
+                            <div class="article-card-img">
+                                <img src="Img/Articles%20Img%201.png" alt="A Guide to Balanced Nutrition" />
+                                <span class="article-tag">NUTRITION</span>
+                            </div>
+                            <div class="article-card-body">
+                                <h3>A Guide to Balanced Nutrition</h3>
+                                <div class="article-card-bottom">
+                                    <p>
+                                        Learn the key nutrients your body needs and how to build a more balanced diet.
+                                    </p>
+                                    <span class="article-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a
+                            href="healthy-meal-planning.html"
+                            class="article-card"
+                            data-article-dialog="healthy-meal-planning"
+                            aria-haspopup="dialog"
+                            aria-label="Read How to Plan Healthy Meals"
+                            data-aos="fade-up"
+                            data-aos-delay="100">
+                            <div class="article-card-img">
+                                <img src="Img/Articles%20Img%202.png" alt="How to Plan Healthy Meals" />
+                                <span class="article-tag">MEAL PLANNING</span>
+                            </div>
+                            <div class="article-card-body">
+                                <h3>How to Plan Healthy Meals</h3>
+                                <div class="article-card-bottom">
+                                    <p>Simple steps to plan nutritious and tasty meals for your daily routine.</p>
+                                    <span class="article-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a
+                            href="healthy-lifestyle-changes.html"
+                            class="article-card"
+                            data-article-dialog="healthy-lifestyle-changes"
+                            aria-haspopup="dialog"
+                            aria-label="Read Small Lifestyle Changes for Better Health"
+                            data-aos="fade-up"
+                            data-aos-delay="200">
+                            <div class="article-card-img">
+                                <img src="Img/Articles%20Img%203.png" alt="Small Lifestyle Changes for Better Health" />
+                                <span class="article-tag">LIFESTYLE</span>
+                            </div>
+                            <div class="article-card-body">
+                                <h3>Small Lifestyle Changes for Better Health</h3>
+                                <div class="article-card-bottom">
+                                    <p>Easy and practical habits to improve your overall well-being.</p>
+                                    <span class="article-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="highlights-section">
+                <div class="container px-3 px-md-4">
+                    <h2 class="highlights-title" data-aos="fade-right">Nutrition Highlights & Clinical Results</h2>
+                    <p class="highlights-subtitle" data-aos="fade-right">
+                        Prepared fresh every Sunday and Wednesday morning using organic produce and cold-pressed oils.
+                    </p>
+
+                    <div class="highlights-box" data-aos="fade-up" data-aos-anchor-placement="center-bottom">
+                        <div class="highlight-item">
+                            <h3>30-55g</h3>
+                            <span class="highlight-label">PROTEIN PER MEAL</span>
+                            <p>Complete bioavailable amino acids</p>
+                        </div>
+
+                        <div class="highlight-item">
+                            <h3>450-550</h3>
+                            <span class="highlight-label">CALORIES PER MEAL</span>
+                            <p>Nutrient-calibrated glycemic control</p>
+                        </div>
+
+                        <div class="highlight-item">
+                            <h3>Zero</h3>
+                            <span class="highlight-label">REFINED SUGAR</span>
+                            <p>100% free of seed oils & preservatives</p>
+                        </div>
+
+                        <div class="highlight-item">
+                            <h3>+92%</h3>
+                            <span class="highlight-label">SUSTAINED ENERGY</span>
+                            <p>Reported by members within 21 days</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="testimonials-section" aria-labelledby="testimonials-title">
+                <div class="container px-3 px-md-4">
+                    <h2 class="testimonials-title" id="testimonials-title" data-aos="fade-up">
+                        What Our Customers Say
+                    </h2>
+
+                    <div class="testimonials-slider">
+                        <button type="button" class="testimonial-nav prev" aria-label="Previous testimonial">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+
+                        <div class="testimonials-track">
+                            <figure class="testimonial-card">
+                                <p class="testimonial-tag">Signature + Consultation</p>
+                                <blockquote class="testimonial-quote">
+                                    I’ve been on Wellora for 3 months, and I feel noticeably more energetic, lighter
+                                    after meals, and completely free of my afternoon sugar crashes.
+                                </blockquote>
+                                <figcaption class="testimonial-author">
+                                    <img
+                                        class="testimonial-photo"
+                                        src="Img/Photo1.png"
+                                        alt=""
+                                        width="34"
+                                        height="34"
+                                        loading="lazy" />
+                                    <div>
+                                        <strong>Emily Tan</strong>
+                                        <span>Creative Director · Bangsar, KL</span>
+                                    </div>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="testimonial-card">
+                                <p class="testimonial-tag">Peak High-Protein</p>
+                                <blockquote class="testimonial-quote">
+                                    Hitting 160g of clean protein used to feel like a chore. Wellora’s Miso Salmon and
+                                    Grass-Fed Beef taste like a fine-dining bistro.
+                                </blockquote>
+                                <figcaption class="testimonial-author">
+                                    <img
+                                        class="testimonial-photo"
+                                        src="Img/Photo2.png"
+                                        alt=""
+                                        width="34"
+                                        height="34"
+                                        loading="lazy" />
+                                    <div>
+                                        <strong>Marcus Lim</strong>
+                                        <span>Architect &amp; Marathoner · PJ</span>
+                                    </div>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="testimonial-card">
+                                <p class="testimonial-tag">Signature + Consultation</p>
+                                <blockquote class="testimonial-quote">
+                                    Working with Dr. Rachel and following Sustain GLP-1 preserved my muscle tone and
+                                    kept my digestion calm throughout my entire journey.
+                                </blockquote>
+                                <figcaption class="testimonial-author">
+                                    <img
+                                        class="testimonial-photo"
+                                        src="img/Photo3.png"
+                                        alt=""
+                                        width="34"
+                                        height="34"
+                                        loading="lazy" />
+                                    <div>
+                                        <strong>Sophia Chen</strong>
+                                        <span>Wellness Founder · Setapak</span>
+                                    </div>
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <button type="button" class="testimonial-nav next" aria-label="Next testimonial">
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+
+                        <div class="testimonials-dots" role="group" aria-label="Choose a testimonial">
+                            <button
+                                type="button"
+                                class="dot"
+                                aria-label="Show Emily Tan’s testimonial"
+                                aria-pressed="true"></button>
+                            <button
+                                type="button"
+                                class="dot"
+                                aria-label="Show Marcus Lim’s testimonial"
+                                aria-pressed="false"></button>
+                            <button
+                                type="button"
+                                class="dot"
+                                aria-label="Show Sophia Chen’s testimonial"
+                                aria-pressed="false"></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="faq-section">
+                <div class="container px-3 px-md-4">
+                    <h2 class="faq-title" data-aos="fade-right">Frequently Asked Questions</h2>
+
+                    <div class="faq-list">
+                        <details class="faq-item" data-aos="fade-up" data-aos-delay="0">
+                            <summary class="faq-question">
+                                <span>How does Wellora combine chef-crafted meals with nutrition consultations?</span>
+                                <i class="fa-solid fa-plus"></i>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>
+                                    You can explore our programs independently or begin with a1-on-1 clinical
+                                    consultation with our Registered Dietitians.We assess your biomarkers,metabolic
+                                    goals,and digestion,then curate a personalized weekly meal rotation and daily
+                                    supplement/hydration protocol.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                            <summary class="faq-question">
+                                <span>What is your delivery schedule and how are meals packaged?</span>
+                                <i class="fa-solid fa-plus"></i>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Meals are prepared fresh within 12 hours of chilled delivery every Sunday evening
+                                    and Wednesday morning across Greater Kuala Lumpur. Salads, tonics, and overnight
+                                    jars arrive in returnable borosilicate glass jars, while warm entrées are sealed in
+                                    BPA-free plant-fiber trays.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                            <summary class="faq-question">
+                                <span>How do I heat my meals without losing moisture or nutrients?</span>
+                                <i class="fa-solid fa-plus"></i>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Remove cold sauces and garnishes first. Warm entrées in a covered skillet over
+                                    medium-low heat with a splash of water for 4 minutes, or microwave on medium-high
+                                    for 2.5 minutes.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                            <summary class="faq-question">
+                                <span
+                                    >Can you accommodate food allergies, Halal preferences, or GLP-1
+                                    sensitivities?</span
+                                >
+                                <i class="fa-solid fa-plus"></i>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Yes. All Wellora meals are pork-free, lard-free, gluten-free, refined-sugar-free,
+                                    and seed-oil-free. We also customize menus for dairy-free, nut-free, shellfish-free,
+                                    and gentle GLP-1 digestion requirements.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <div class="container px-3 px-md-4">
+                    <h2 class="cta-title" data-aos="fade-up">Start your healthier journey today.</h2>
+                    <p class="cta-subtitle" data-aos="fade-up" data-aos-delay="150">
+                        Create a personalised meal plan and take the first step towards a healthier, happier you.
+                    </p>
+
+                    <div class="cta-buttons" data-aos="fade-up" data-aos-delay="300">
+                        <a href="#" class="btn btn-wellora">Book Consultation</a>
+                        <a href="healthyguide.html" class="btn btn-outline-wellora">Explore Healthy Guide</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <dialog class="home-article-dialog" id="balanced-nutrition" aria-labelledby="balanced-nutrition-title">
+            <form method="dialog">
+                <button class="home-article-close" aria-label="Close article" autofocus>×</button>
+            </form>
+            <h2 id="balanced-nutrition-title">A Guide to Balanced Nutrition</h2>
+            <h2 class="h4 mt-4">Build a balanced plate</h2>
+            <p>
+                Try filling half your plate with vegetables and fruit, a quarter with a protein such as tofu, fish or
+                beans, and a quarter with whole grains such as brown rice.
+            </p>
+            <h2 class="h4 mt-4">Vary your ingredients</h2>
+            <p>
+                Rotate your vegetables and protein sources across the week. Use nuts, seeds or olive oil for flavour,
+                and choose water as your usual drink.
+            </p>
+        </dialog>
+
+        <dialog class="home-article-dialog" id="healthy-meal-planning" aria-labelledby="healthy-meal-planning-title">
+            <form method="dialog">
+                <button class="home-article-close" aria-label="Close article" autofocus>×</button>
+            </form>
+            <h2 id="healthy-meal-planning-title">How to Plan Healthy Meals</h2>
+            <h2 class="h4 mt-4">Plan around your week</h2>
+            <p>
+                Check which evenings you have time to cook. Pick two meals that share ingredients and set aside
+                leftovers for your busiest day.
+            </p>
+            <h2 class="h4 mt-4">Make a short shopping list</h2>
+            <p>
+                Start with what you already have. For example, pair chicken or chickpeas with roasted vegetables and
+                brown rice, then use the leftovers in a lunch bowl.
+            </p>
+        </dialog>
+
+        <dialog
+            class="home-article-dialog"
+            id="healthy-lifestyle-changes"
+            aria-labelledby="healthy-lifestyle-changes-title">
+            <form method="dialog">
+                <button class="home-article-close" aria-label="Close article" autofocus>×</button>
+            </form>
+            <h2 id="healthy-lifestyle-changes-title">Small Lifestyle Changes for Better Health</h2>
+            <h2 class="h4 mt-4">Start with one small habit</h2>
+            <p>
+                Try taking a short walk after dinner or keeping water within reach while you work. Link the habit to
+                something you already do each day.
+            </p>
+            <h2 class="h4 mt-4">Make room for rest</h2>
+            <p>
+                Choose a regular bedtime and start winding down a little earlier. After a week, check which changes fit
+                your routine and build from there.
+            </p>
+        </dialog>
+
+        <footer class="footer py-5">
+            <div class="container">
+                <div class="row g-4 mb-4">
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <a
+                            class="footer-brand d-inline-flex align-items-center gap-2 fw-bold fst-italic"
+                            href="Home.html">
+                            <img src="wellora-logo.svg" width="49" height="36" alt="" />
+                            WELLORA
+                        </a>
+                        <div class="footer-social d-flex gap-3 mt-3" role="group" aria-label="Wellora social links">
+                            <a href="#" aria-label="Instagram">
+                                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" aria-label="Email">
+                                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <h2 class="footer-title h6 mb-3">Quick Links</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="Home.html">Home</a></li>
+                            <li><a href="aboutus.html">About Us</a></li>
+                            <li><a href="healthyguide.html">Healthy Guide</a></li>
+                            <li><a href="#">Our Services</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <h2 class="footer-title h6 mb-3">Explore</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="healthyrecipes.html">Healthy Recipes</a></li>
+                            <li><a href="mealplanner.html">Meal Planner</a></li>
+                            <li><a href="#">Nutrition Consultation</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <h2 class="footer-title h6 mb-3">Support</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms &amp; Conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="copyright small mb-0">&copy; 2026 Wellora. All rights reserved.</p>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                let previousScrollY = window.scrollY;
+                let scrollingUp = false;
+
+                window.addEventListener(
+                    "scroll",
+                    () => {
+                        const scrollY = window.scrollY;
+                        if (scrollY !== previousScrollY) {
+                            scrollingUp = scrollY < previousScrollY;
+                            previousScrollY = scrollY;
+                        }
+                    },
+                    { passive: true }
+                );
+
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        for (const { target, isIntersecting } of entries) {
+                            // Reset offscreen elements immediately and skip entry motion going up.
+                            target.classList.toggle("aos-instant", !isIntersecting || scrollingUp);
+                            target.classList.toggle("aos-animate", isIntersecting);
+                        }
+                    },
+                    { rootMargin: "80px 0px" }
+                );
+
+                document.body.dataset.aosDuration = "1050";
+                document.body.dataset.aosEasing = "ease";
+                document.documentElement.classList.add("aos-ready");
+
+                for (const element of document.querySelectorAll("main [data-aos]")) {
+                    element.classList.add("aos-init");
+                    observer.observe(element);
+                }
+            }
+        </script>
+        <script>
+            const reviewSlider = document.querySelector(".testimonials-slider");
+            const reviewTrack = reviewSlider.querySelector(".testimonials-track");
+            const reviewCards = [...reviewTrack.children];
+            const reviewDots = [...reviewSlider.querySelectorAll(".dot")];
+            let currentReview = 0;
+
+            function showReview(index) {
+                currentReview = (index + reviewCards.length) % reviewCards.length;
+                reviewCards.forEach((card, cardIndex) => {
+                    const order = (cardIndex - currentReview + reviewCards.length) % reviewCards.length;
+                    card.style.order = order;
+                    reviewDots[cardIndex].setAttribute("aria-pressed", String(order === 0));
+                });
+                reviewTrack.scrollLeft = 0;
+            }
+
+            reviewSlider.querySelector(".prev").addEventListener("click", () => showReview(currentReview - 1));
+            reviewSlider.querySelector(".next").addEventListener("click", () => showReview(currentReview + 1));
+            reviewDots.forEach((dot, index) => dot.addEventListener("click", () => showReview(index)));
+        </script>
+        <script>
+            document.querySelectorAll("[data-article-dialog]").forEach((card) => {
+                const dialog = document.getElementById(card.dataset.articleDialog);
+                card.addEventListener("click", (event) => {
+                    if (
+                        event.ctrlKey ||
+                        event.metaKey ||
+                        event.shiftKey ||
+                        event.altKey ||
+                        typeof dialog.showModal !== "function"
+                    )
+                        return;
+                    event.preventDefault();
+                    dialog.showModal();
+                    dialog.scrollTop = 0;
+                });
+            });
+        </script>
+    </body>
+</html>
