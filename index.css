@@ -47,7 +47,7 @@ body {
   width: 100%;
   min-height: clamp(320px, 38vw, 500px);
   background-color: var(--dark);
-  background-image: linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.58)), url("Home%20Img1.jpeg"),
+  background-image: linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.58)), url("Img/Home%20Img1.jpeg"),
     url("./Website%20Picture/pexels-105648863-10506640.jpg");
   background-size: cover;
   background-position: center;
