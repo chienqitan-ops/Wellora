@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Contact Us | Wellora</title>
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&amp;family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
+        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+        <link rel="stylesheet" href="contact.css" />
+        <style>
+            /* Keep the content visible if the AOS script cannot load. */
+            html:not(.aos-ready) main [data-aos] {
+                opacity: 1;
+                transform: none;
+            }
+        </style>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg py-3" aria-label="Main navigation">
+            <div class="container px-3 px-md-4">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fst-italic" href="Home.html">
+                    <img src="wellora-logo.svg" width="49" height="36" alt="" />
+                    WELLORA
+                </a>
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#mainMenu"
+                    aria-controls="mainMenu"
+                    aria-label="Open navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="offcanvas offcanvas-end" id="mainMenu" tabindex="-1" aria-labelledby="menuTitle">
+                    <div class="offcanvas-header">
+                        <h2 class="offcanvas-title h5" id="menuTitle">Menu</h2>
+                        <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <div class="offcanvas-body align-items-lg-center">
+                        <ul class="navbar-nav mx-lg-auto gap-lg-2 gap-xl-4">
+                            <li class="nav-item">
+                                <a class="nav-link" href="Home.html">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="aboutus.html">About Us</a>
+                            </li>
+                            <li class="nav-item dropdown nav-split">
+                                <a class="nav-link nav-section-link" href="healthyguide.html">Healthy Guide</a>
+                                <button
+                                    class="nav-link dropdown-toggle dropdown-toggle-split"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    aria-controls="guideLinks"
+                                    aria-label="Healthy Guide submenu"></button>
+                                <ul class="dropdown-menu" id="guideLinks">
+                                    <li><a class="dropdown-item" href="healthyrecipes.html">Healthy Recipes</a></li>
+                                    <li><a class="dropdown-item" href="mealplanner.html">Weekly Meal Planner</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown nav-split">
+                                <a class="nav-link nav-section-link" href="services.html">Our Services</a>
+                                <button
+                                    class="nav-link dropdown-toggle dropdown-toggle-split"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    aria-controls="servicesLinks"
+                                    aria-label="Our Services submenu"></button>
+                                <ul class="dropdown-menu" id="servicesLinks">
+                                    <li>
+                                        <a class="dropdown-item" href="consultation.html"
+                                            >Consultation</a
+                                        >
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="blog.html">Blog</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="contact.html" aria-current="page">Contact Us</a>
+                            </li>
+                        </ul>
+
+                        <a
+                            class="nav-link d-flex align-items-center gap-2 p-2 mt-2 mt-lg-0"
+                            href="#"
+                            aria-label="Search">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <span class="d-lg-none">Search</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <!-- page title -->
+            <div class="page-title">
+                <div class="container-fluid">
+                    <div class="row">
+                        <img
+                            src="img/pexels-helloaesthe-27400772.jpg"
+                            alt=""
+                            class="w-100 p-0"
+                            onerror="this.style.visibility='hidden'" />
+                        <div class="title-wrapper">
+                            <div class="container text-center">
+                                <h1 class="display-5 fw-bold mb-3" data-aos="fade-up">Contact Wellora</h1>
+                                <p>
+                                    Have a question about a recipe, meal planner feature, or nutrition consultation?<br />
+                                    Send us an enquiry or share your feedback below.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- contact workspace -->
+            <section class="contact-section">
+                <div class="container px-3 px-md-4">
+                    <div class="row justify-content-center g-4 align-items-lg-stretch">
+                        <!-- left: wellness support desk -->
+                        <div class="col-lg-4 col-md-9 col-12 d-lg-flex" data-aos="fade-right">
+                            <div class="support-info-card flex-fill">
+                                <span class="eyebrow-label">WELLNESS SUPPORT DESK</span>
+                                <h2>Wellora Community Team</h2>
+                                <p class="support-intro">
+                                    Our dietitian support team responds to all health enquiries and recipe suggestions
+                                    within 1 business day.
+                                </p>
+
+                                <div class="support-divider"></div>
+
+                                <span class="eyebrow-label mb-3">HOW WE CAN HELP YOU</span>
+                                <ul class="list-unstyled mb-0 help-list">
+                                    <li>
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <div>
+                                            <strong>Recipe &amp; Diet Swaps:</strong> Ingredient alternatives for
+                                            diabetes, low-sodium, or allergy needs.
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <div>
+                                            <strong>Meal Planner Help:</strong> Tips on customizing your weekly schedule
+                                            and tracking progress.
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <div>
+                                            <strong>Consultation Support:</strong> Assistance choosing a dietitian
+                                            package or rescheduling.
+                                        </div>
+                                    </li>
+                                </ul>
+
+                                <div class="support-divider"></div>
+
+                                <ul class="list-unstyled contact-meta-list mb-0">
+                                    <li>
+                                        <i class="fa-regular fa-envelope"></i>
+                                        <span>hello@wellorahealth.com</span>
+                                    </li>
+                                    <li>
+                                        <i class="fa-regular fa-clock"></i>
+                                        <span>Mon – Sat, 9:00 AM – 6:00 PM</span>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        <span>Kuala Lumpur &amp; Penang, Malaysia</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- right: submit an enquiry or feedback -->
+                        <div class="col-lg-8 col-md-9 col-12 d-lg-flex" data-aos="fade-left" data-aos-delay="100">
+                            <div class="enquiry-box flex-fill">
+                                <h2 class="text-white mb-2">Submit an Enquiry or Feedback</h2>
+                                <p class="enquiry-sub">Enter your name, email address, and message below.</p>
+
+                                <form action="#">
+                                    <div class="row gx-3 gy-3">
+                                        <div class="col-md-6 col-12">
+                                            <label class="form-label" for="contact-name">Your Name *</label>
+                                            <input
+                                                type="text"
+                                                id="contact-name"
+                                                class="form-control light-input"
+                                                placeholder="Enter your full name"
+                                                required />
+                                        </div>
+
+                                        <div class="col-md-6 col-12">
+                                            <label class="form-label" for="contact-email">Email Address *</label>
+                                            <input
+                                                type="email"
+                                                id="contact-email"
+                                                class="form-control light-input"
+                                                placeholder="you@example.com"
+                                                required />
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label" for="contact-topic">Topic</label>
+                                            <select id="contact-topic" class="form-select light-input">
+                                                <option>General Wellness Enquiry</option>
+                                                <option>Healthy Recipe &amp; Diet Question</option>
+                                                <option>Weekly Meal Planner Support</option>
+                                                <option>Personal Nutrition Consultation</option>
+                                                <option>Website Feedback &amp; Suggestions</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label" for="contact-message">Your Message *</label>
+                                            <textarea
+                                                id="contact-message"
+                                                class="form-control light-input"
+                                                rows="5"
+                                                placeholder="Write your enquiry or feedback here..."
+                                                required></textarea>
+                                        </div>
+
+                                        <div class="col-12 enquiry-submit">
+                                            <label for="enquiry-sent-toggle" class="btn btn-cream mb-0">
+                                                Submit Enquiry <i class="fa-solid fa-arrow-right"></i>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- explore our support services -->
+            <section class="studios-section">
+                <div class="container px-3 px-md-4">
+                    <div class="row">
+                        <div class="col-12 text-center">
+                            <p class="sub-label">IN-PERSON &amp; COMMUNITY SUPPORT</p>
+                            <h2 class="section-heading" data-aos="fade-up">Explore Our Support Services</h2>
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-center g-4">
+                        <!-- card 1: kl studio -->
+                        <div class="col-12 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                            <div class="studio-card h-100">
+                                <span class="eyebrow-label">KUALA LUMPUR STUDIO</span>
+                                <h3>Bangsar Wellness Hub</h3>
+                                <p class="studio-address">
+                                    Jalan Genting Kelang, Setapak, 53300 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur
+                                </p>
+                                <p class="studio-note mb-0">Open Mon – Sat for in-person nutrition consultations.</p>
+                            </div>
+                        </div>
+
+                        <!-- card 2: penang studio -->
+                        <div class="col-12 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                            <div class="studio-card h-100">
+                                <span class="eyebrow-label">PENANG STUDIO</span>
+                                <h3>George Town Calm Space</h3>
+                                <p class="studio-address">
+                                    77, Lorong Lembah Permai 3, 11200 Tanjung Bungah, Pulau Pinang
+                                </p>
+                                <p class="studio-note mb-0">
+                                    Hosting dietitian visits and weekend healthy cooking workshops.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- card 3: quick self-service -->
+                        <div class="col-12 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                            <div class="studio-card h-100">
+                                <span class="eyebrow-label">QUICK SELF-SERVICE</span>
+                                <h3>Looking for Answers Now?</h3>
+                                <p class="studio-address">
+                                    Jump straight to our most popular free tools or book an online video consultation
+                                    immediately.
+                                </p>
+                                <a href="consultation.html" class="btn btn-wellora mt-auto">
+                                    Book Consultation Now <i class="fa-solid fa-circle-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- pure css confirmation popup -->
+            <input type="checkbox" id="enquiry-sent-toggle" class="popup-checkbox" />
+            <div class="custom-modal-backdrop enquiry-modal">
+                <div class="custom-modal-box text-center">
+                    <div class="success-check-circle">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <p class="modal-eyebrow mb-1">ENQUIRY RECEIVED</p>
+                    <h3 class="modal-heading mb-2">Thank You for Reaching Out!</h3>
+                    <p class="modal-desc mb-4">
+                        Your message has been sent to the <strong>Wellora Community Team</strong>. Our dietitian support
+                        desk will reply to your email within 1 business day.
+                    </p>
+
+                    <label for="enquiry-sent-toggle" class="btn btn-wellora w-100 mb-0"> Done </label>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer py-5">
+            <div class="container">
+                <div class="row g-4 mb-4">
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <a
+                            class="footer-brand d-inline-flex align-items-center gap-2 fw-bold fst-italic"
+                            href="Home.html">
+                            <img src="wellora-logo.svg" width="49" height="36" alt="" />
+                            WELLORA
+                        </a>
+                        <div class="footer-social d-flex gap-3 mt-3" role="group" aria-label="Wellora social links">
+                            <a href="https://www.instagram.com/" aria-label="Instagram">
+                                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.facebook.com/" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                            </a>
+                            <a href="mailto:hello@wellorahealth.com" aria-label="Email">
+                                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <h2 class="footer-title h6 mb-3">Quick Links</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="Home.html">Home</a></li>
+                            <li><a href="aboutus.html">About Us</a></li>
+                            <li><a href="healthyguide.html">Healthy Guide</a></li>
+                            <li><a href="services.html">Our Services</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <h2 class="footer-title h6 mb-3">Explore</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="healthyrecipes.html">Healthy Recipes</a></li>
+                            <li><a href="mealplanner.html">Meal Planner</a></li>
+                            <li><a href="consultation.html">Nutrition Consultation</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <h2 class="footer-title h6 mb-3">Support</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms &amp; Conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="copyright small mb-0">&copy; 2026 Wellora. All rights reserved.</p>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                let previousScrollY = window.scrollY;
+                let scrollingUp = false;
+
+                window.addEventListener(
+                    "scroll",
+                    () => {
+                        const scrollY = window.scrollY;
+                        if (scrollY !== previousScrollY) {
+                            scrollingUp = scrollY < previousScrollY;
+                            previousScrollY = scrollY;
+                        }
+                    },
+                    { passive: true }
+                );
+
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        for (const { target, isIntersecting } of entries) {
+                            // Reset offscreen elements immediately and skip entry motion going up.
+                            target.classList.toggle("aos-instant", !isIntersecting || scrollingUp);
+                            target.classList.toggle("aos-animate", isIntersecting);
+                        }
+                    },
+                    { rootMargin: "80px 0px" }
+                );
+
+                document.body.dataset.aosDuration = "1050";
+                document.body.dataset.aosEasing = "ease";
+                document.documentElement.classList.add("aos-ready");
+
+                for (const element of document.querySelectorAll("main [data-aos]")) {
+                    element.classList.add("aos-init");
+                    observer.observe(element);
+                }
+            }
+        </script>
+    </body>
+</html>

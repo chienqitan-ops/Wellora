@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Weekly Meal Planner | Wellora</title>
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&amp;family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
+        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+        <link rel="stylesheet" href="mealplanner.css" />
+    </head>
+
+    <body>
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg py-3" aria-label="Main navigation">
+            <div class="container px-3 px-md-4">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fst-italic" href="index.html">
+                    <img src="wellora-logo.svg" width="49" height="36" alt="" />
+                    WELLORA
+                </a>
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#mainMenu"
+                    aria-controls="mainMenu"
+                    aria-label="Open navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="offcanvas offcanvas-end" id="mainMenu" tabindex="-1" aria-labelledby="menuTitle">
+                    <div class="offcanvas-header">
+                        <h2 class="offcanvas-title h5" id="menuTitle">Menu</h2>
+                        <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <div class="offcanvas-body align-items-lg-center">
+                        <ul class="navbar-nav mx-lg-auto gap-lg-2 gap-xl-4">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="aboutus.html">About Us</a>
+                            </li>
+                            <li class="nav-item dropdown nav-split d-flex flex-wrap align-items-center">
+                                <a class="nav-link nav-section-link active" href="mealplanner.html" aria-current="page"
+                                    >Weekly Meal Planner</a
+                                >
+                                <button
+                                    class="nav-link dropdown-toggle dropdown-toggle-split d-inline-flex align-items-center justify-content-center"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    aria-controls="guideLinks"
+                                    aria-label="Weekly Meal Planner submenu"></button>
+                                <ul class="dropdown-menu" id="guideLinks">
+                                    <li><a class="dropdown-item" href="healthyguide.html">Healthy Guide</a></li>
+                                    <li><a class="dropdown-item" href="healthyrecipes.html">Healthy Recipes</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown nav-split d-flex flex-wrap align-items-center">
+                                <a class="nav-link nav-section-link" href="services.html">Our Services</a>
+                                <button
+                                    class="nav-link dropdown-toggle dropdown-toggle-split d-inline-flex align-items-center justify-content-center"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    aria-controls="servicesLinks"
+                                    aria-label="Our Services submenu"></button>
+                                <ul class="dropdown-menu" id="servicesLinks">
+                                    <li>
+                                        <a class="dropdown-item" href="consultation.html"
+                                            >Consultation</a
+                                        >
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="blog.html">Blog</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="contact.html">Contact Us</a>
+                            </li>
+                        </ul>
+
+                        <a
+                            class="nav-link d-flex align-items-center gap-2 p-2 mt-2 mt-lg-0"
+                            href="#"
+                            aria-label="Search">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <span class="d-lg-none">Search</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <section class="planner-hero" aria-labelledby="pageTitle">
+                <div class="container px-0">
+                    <div class="row g-0">
+                        <div class="col-12">
+                            <div class="hero-copy" data-aos="fade-up">
+                                <h1 id="pageTitle">Meal Planner</h1>
+                                <p>
+                                    Plan your meals, maintain balanced nutrition, and reach your wellness goals more
+                                    easily.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Meal planner section -->
+            <div class="container">
+                <div class="row g-4 planner-layout">
+                    <div class="col-12 col-md-4">
+                        <form class="planner-form" data-aos="fade-right" id="plannerForm" aria-labelledby="formTitle">
+                            <h2 id="formTitle">Create Your Meal Plan</h2>
+
+                            <div class="form-field">
+                                <label for="goal">Goal</label>
+                                <select id="goal" name="goal">
+                                    <option value="maintain">Maintain Weight</option>
+                                    <option value="lighter">Lighter Meals</option>
+                                    <option value="heartier">Heartier Meals</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="calories">Daily Calories</label>
+                                <select id="calories" name="calories">
+                                    <option value="1500">1500 kcal</option>
+                                    <option value="1800" selected>1800 kcal</option>
+                                    <option value="2000">2000 kcal</option>
+                                    <option value="2200">2200 kcal</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="diet">Dietary Preference</label>
+                                <select id="diet" name="diet">
+                                    <option value="balanced">Balanced Diet</option>
+                                    <option value="vegetarian">Vegetarian</option>
+                                </select>
+                            </div>
+
+                            <button class="generate-button" type="submit">Generate Meal Plan</button>
+                        </form>
+                    </div>
+
+                    <div class="col-12 col-md-8">
+                        <section class="weekly-plan" aria-labelledby="planTitle">
+                            <h2 id="planTitle" data-aos="fade-left" data-aos-delay="100">Your Weekly Meal Plan</h2>
+
+                            <div
+                                class="day-buttons"
+                                id="dayButtons"
+                                data-aos="fade-up"
+                                data-aos-delay="150"
+                                role="group"
+                                aria-label="Day of the week">
+                                <button type="button" data-day="0" aria-label="Monday" aria-pressed="true">Mon</button>
+                                <button type="button" data-day="1" aria-label="Tuesday" aria-pressed="false">
+                                    Tue
+                                </button>
+                                <button type="button" data-day="2" aria-label="Wednesday" aria-pressed="false">
+                                    Wed
+                                </button>
+                                <button type="button" data-day="3" aria-label="Thursday" aria-pressed="false">
+                                    Thu
+                                </button>
+                                <button type="button" data-day="4" aria-label="Friday" aria-pressed="false">Fri</button>
+                                <button type="button" data-day="5" aria-label="Saturday" aria-pressed="false">
+                                    Sat
+                                </button>
+                                <button type="button" data-day="6" aria-label="Sunday" aria-pressed="false">Sun</button>
+                            </div>
+
+                            <p class="visually-hidden" id="planStatus" role="status"></p>
+
+                            <div class="meal-list" id="mealList">
+                                <article class="meal-card" data-aos="fade-up" data-aos-delay="0">
+                                    <div class="meal-type">
+                                        <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                                        <span>Breakfast</span>
+                                    </div>
+                                    <img
+                                        class="meal-photo"
+                                        src="./Website%20Picture/pexels-nicola-barts-7936959.jpg"
+                                        alt=""
+                                        width="320"
+                                        height="250" />
+                                    <div class="meal-info">
+                                        <h3>Avocado Egg Toast</h3>
+                                        <ul class="meal-meta" aria-label="Recipe information">
+                                            <li class="meal-calories">280 kcal</li>
+                                            <li>
+                                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                                <span class="meal-time">10 mins</span>
+                                            </li>
+                                        </ul>
+                                        <a
+                                            class="meal-link"
+                                            href="./healthyrecipes.html#avocado-egg-toast"
+                                            aria-label="Learn more about Avocado Egg Toast">
+                                            Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </article>
+
+                                <article class="meal-card" data-aos="fade-up" data-aos-delay="100">
+                                    <div class="meal-type">
+                                        <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
+                                        <span>Lunch</span>
+                                    </div>
+                                    <img
+                                        class="meal-photo"
+                                        src="./Website%20Picture/pexels-efeburakbaydar-35290619.jpg"
+                                        alt=""
+                                        width="320"
+                                        height="250" />
+                                    <div class="meal-info">
+                                        <h3>Grilled Chicken Salad</h3>
+                                        <ul class="meal-meta" aria-label="Recipe information">
+                                            <li class="meal-calories">450 kcal</li>
+                                            <li>
+                                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                                <span class="meal-time">20 mins</span>
+                                            </li>
+                                        </ul>
+                                        <a
+                                            class="meal-link"
+                                            href="./healthyrecipes.html#grilled-chicken-salad"
+                                            aria-label="Learn more about Grilled Chicken Salad">
+                                            Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </article>
+
+                                <article class="meal-card" data-aos="fade-up" data-aos-delay="200">
+                                    <div class="meal-type">
+                                        <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                                        <span>Dinner</span>
+                                    </div>
+                                    <img
+                                        class="meal-photo"
+                                        src="./Website%20Picture/pexels-solodsha-7664088.jpg"
+                                        alt=""
+                                        width="320"
+                                        height="250" />
+                                    <div class="meal-info">
+                                        <h3>Garlic Shrimp Pasta</h3>
+                                        <ul class="meal-meta" aria-label="Recipe information">
+                                            <li class="meal-calories">280 kcal</li>
+                                            <li>
+                                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                                <span class="meal-time">20 mins</span>
+                                            </li>
+                                        </ul>
+                                        <a
+                                            class="meal-link"
+                                            href="./healthyrecipes.html#garlic-shrimp-pasta"
+                                            aria-label="Learn more about Garlic Shrimp Pasta">
+                                            Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </article>
+
+                                <article class="meal-card" data-aos="fade-up" data-aos-delay="0">
+                                    <div class="meal-type">
+                                        <i class="fa-solid fa-apple-whole" aria-hidden="true"></i>
+                                        <span>Snacks</span>
+                                    </div>
+                                    <img
+                                        class="meal-photo"
+                                        src="./Website%20Picture/pexels-bestasya-9022035.jpg"
+                                        alt=""
+                                        width="320"
+                                        height="250" />
+                                    <div class="meal-info">
+                                        <h3>Chia Pudding</h3>
+                                        <ul class="meal-meta" aria-label="Recipe information">
+                                            <li class="meal-calories">180 kcal</li>
+                                            <li>
+                                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                                <span class="meal-time">5 mins</span>
+                                            </li>
+                                        </ul>
+                                        <a
+                                            class="meal-link"
+                                            href="./healthyrecipes.html#chia-pudding"
+                                            aria-label="Learn more about Chia Pudding">
+                                            Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </article>
+
+                                <article class="meal-card" data-aos="fade-up" data-aos-delay="100">
+                                    <div class="meal-type">
+                                        <i class="fa-solid fa-glass-water" aria-hidden="true"></i>
+                                        <span>Drinks</span>
+                                    </div>
+                                    <img
+                                        class="meal-photo"
+                                        src="./Website%20Picture/pexels-hilalbulbul-12604965.jpg"
+                                        alt=""
+                                        width="320"
+                                        height="250" />
+                                    <div class="meal-info">
+                                        <h3>Green Smoothie</h3>
+                                        <ul class="meal-meta" aria-label="Recipe information">
+                                            <li class="meal-calories">160 kcal</li>
+                                            <li>
+                                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                                <span class="meal-time">5 mins</span>
+                                            </li>
+                                        </ul>
+                                        <a
+                                            class="meal-link"
+                                            href="./healthyrecipes.html#green-smoothie"
+                                            aria-label="Learn more about Green Smoothie">
+                                            Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </article>
+                            </div>
+                            <noscript><p>Enable JavaScript to generate and browse your weekly meal plan.</p></noscript>
+
+                            <section
+                                class="nutrition-summary"
+                                data-aos="zoom-in"
+                                aria-label="Estimated nutrition for the meals shown">
+                                <div class="nutrition-intake">
+                                    <strong id="intake">—</strong>
+                                    <span>Daily Intake</span>
+                                </div>
+                                <div class="nutrition-item">
+                                    <i class="fa-solid fa-dumbbell" aria-hidden="true"></i>
+                                    <div><span>Protein</span><strong id="protein">—</strong></div>
+                                </div>
+                                <div class="nutrition-item">
+                                    <i class="fa-solid fa-droplet" aria-hidden="true"></i>
+                                    <div><span>Fat</span><strong id="fat">—</strong></div>
+                                </div>
+                                <div class="nutrition-item">
+                                    <i class="fa-solid fa-wheat-awn" aria-hidden="true"></i>
+                                    <div><span>Carbs</span><strong id="carbs">—</strong></div>
+                                </div>
+                            </section>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container px-0">
+                <div class="row g-0 footer-columns">
+                    <div class="col-12">
+                        <a
+                            class="footer-brand d-inline-flex align-items-center gap-2 fw-bold fst-italic"
+                            href="index.html">
+                            <img src="wellora-logo.svg" width="49" height="36" alt="" />
+                            WELLORA
+                        </a>
+                        <!-- Replace these profile placeholders with your Wellora links. -->
+                        <div class="social-links mt-3" role="group" aria-label="Wellora social links">
+                            <a href="#" aria-label="Instagram"
+                                ><i class="fa-brands fa-instagram" aria-hidden="true"></i
+                            ></a>
+                            <a href="#" aria-label="Facebook"
+                                ><i class="fa-brands fa-facebook" aria-hidden="true"></i
+                            ></a>
+                            <a href="contactus.html" aria-label="Contact Wellora"
+                                ><i class="fa-regular fa-envelope" aria-hidden="true"></i
+                            ></a>
+                        </div>
+                    </div>
+                    <section class="col-12">
+                        <h2>Quick Links</h2>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="aboutus.html">About Us</a></li>
+                            <li><a href="healthyguide.html">Healthy Guide</a></li>
+                            <li><a href="services.html">Our Services</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="contactus.html">Contact Us</a></li>
+                        </ul>
+                    </section>
+
+                    <section class="col-12">
+                        <h2>Explore</h2>
+                        <ul>
+                            <li><a href="healthyrecipes.html">Healthy Recipes</a></li>
+                            <li><a href="mealplanner.html">Meal Planner</a></li>
+                            <li><a href="consultation.html">Nutrition Consultation</a></li>
+                        </ul>
+                    </section>
+
+                    <section class="col-12">
+                        <h2>Support</h2>
+                        <ul>
+                            <li><a href="faq.html">FAQs</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">&copy; 2026 Wellora. All rights reserved.</div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            const imageFolder = "./Website%20Picture/";
+            const detailsPage = "./healthyrecipes.html";
+
+            // Order after the filename: kcal, minutes, protein, fat, carbs, vegetarian.
+            const mealGroups = [
+                {
+                    label: "Breakfast",
+                    icon: "fa-regular fa-sun",
+                    recipes: [
+                        [
+                            "avocado-egg-toast",
+                            "Avocado Egg Toast",
+                            "pexels-nicola-barts-7936959.jpg",
+                            280,
+                            10,
+                            10,
+                            18,
+                            20,
+                            true
+                        ],
+                        [
+                            "oatmeal-bowl-with-berries",
+                            "Oatmeal Bowl With Berries",
+                            "pexels-karola-g-4736807.jpg",
+                            320,
+                            10,
+                            10,
+                            10,
+                            48,
+                            true
+                        ],
+                        [
+                            "greek-yogurt-with-fruits",
+                            "Greek Yogurt With Fruits",
+                            "pexels-chetanvlad-3212808.jpg",
+                            280,
+                            10,
+                            19,
+                            7,
+                            34,
+                            true
+                        ],
+                        ["banana-pancakes", "Banana Pancakes", "pexels-gabby-k-7144977.jpg", 320, 10, 11, 8, 51, true],
+                        [
+                            "egg-veggie-muffin",
+                            "Egg & Veggie Muffin",
+                            "pexels-eat-kubba-15863701-7935283.jpg",
+                            280,
+                            10,
+                            19,
+                            18,
+                            10,
+                            true
+                        ],
+                        [
+                            "wholegrain-breakfast-wrap",
+                            "Wholegrain Breakfast Wrap",
+                            "the-fry-family-food-co-bA4AIZwauxc-unsplash.jpg",
+                            320,
+                            10,
+                            17,
+                            14,
+                            32,
+                            true
+                        ]
+                    ]
+                },
+                {
+                    label: "Lunch",
+                    icon: "fa-solid fa-bowl-food",
+                    recipes: [
+                        [
+                            "grilled-chicken-salad",
+                            "Grilled Chicken Salad",
+                            "pexels-efeburakbaydar-35290619.jpg",
+                            450,
+                            20,
+                            38,
+                            22,
+                            25,
+                            false
+                        ],
+                        [
+                            "quinoa-veggie-bowl",
+                            "Quinoa Veggie Bowl",
+                            "pexels-shkrabaanthony-6823330.jpg",
+                            280,
+                            20,
+                            10,
+                            10,
+                            38,
+                            true
+                        ],
+                        [
+                            "baked-salmon-vegetables",
+                            "Baked Salmon & Vegetables",
+                            "pexels-shameel-mukkath-3421394-5639496.jpg",
+                            280,
+                            20,
+                            26,
+                            14,
+                            13,
+                            false
+                        ],
+                        [
+                            "healthy-fried-rice",
+                            "Healthy Fried Rice",
+                            "pexels-nadin-sh-78971847-29160634.jpg",
+                            430,
+                            20,
+                            13,
+                            14,
+                            63,
+                            true
+                        ],
+                        [
+                            "soba-noodle-bowl",
+                            "Soba Noodle Bowl",
+                            "pexels-snapwire-286283.jpg",
+                            400,
+                            20,
+                            31,
+                            10,
+                            46,
+                            false
+                        ],
+                        [
+                            "stir-fried-tofu-with-broccoli",
+                            "Stir-fried Tofu with Broccoli",
+                            "pexels-alesiakozik-6120242.jpg",
+                            320,
+                            15,
+                            17,
+                            20,
+                            18,
+                            true
+                        ]
+                    ]
+                },
+                {
+                    label: "Dinner",
+                    icon: "fa-regular fa-moon",
+                    recipes: [
+                        [
+                            "garlic-shrimp-pasta",
+                            "Garlic Shrimp Pasta",
+                            "pexels-solodsha-7664088.jpg",
+                            280,
+                            20,
+                            19,
+                            8,
+                            33,
+                            false
+                        ],
+                        [
+                            "lemon-herb-chicken",
+                            "Lemon Herb Chicken",
+                            "pexels-eiliv-aceron-29416110-6896080.jpg",
+                            420,
+                            30,
+                            44,
+                            21,
+                            14,
+                            false
+                        ],
+                        [
+                            "stuffed-bell-peppers",
+                            "Stuffed Bell Peppers",
+                            "eliezer-sanchez-RpFBVB6l44Y-unsplash.jpg",
+                            500,
+                            25,
+                            23,
+                            16,
+                            66,
+                            true
+                        ],
+                        [
+                            "mushroom-spinach-risotto",
+                            "Mushroom Spinach Risotto",
+                            "pexels-max-griss-16866522-6406460.jpg",
+                            320,
+                            30,
+                            9,
+                            9,
+                            51,
+                            true
+                        ],
+                        [
+                            "beef-veggie-stir-fry",
+                            "Beef & Veggie Stir-Fry",
+                            "mariah-hewines-2HiD40EGVZU-unsplash.jpg",
+                            460,
+                            20,
+                            34,
+                            20,
+                            36,
+                            false
+                        ],
+                        [
+                            "sweet-potato-bowl",
+                            "Sweet Potato Bowl",
+                            "pexels-damir-mijailovic-1921088-5612346.jpg",
+                            380,
+                            15,
+                            12,
+                            10,
+                            60,
+                            true
+                        ]
+                    ]
+                },
+                {
+                    label: "Snacks",
+                    icon: "fa-solid fa-apple-whole",
+                    recipes: [
+                        ["chia-pudding", "Chia Pudding", "pexels-bestasya-9022035.jpg", 180, 5, 6, 9, 20, true],
+                        [
+                            "oat-energy-balls",
+                            "Oat Energy Balls",
+                            "pexels-deepa-gopinath-7162909-6306540.jpg",
+                            160,
+                            10,
+                            5,
+                            8,
+                            17,
+                            true
+                        ],
+                        [
+                            "apple-peanut-butter",
+                            "Apple & Peanut Butter",
+                            "sheri-silver-zBdYOipnD9s-unsplash.jpg",
+                            190,
+                            5,
+                            4,
+                            8,
+                            25,
+                            true
+                        ],
+                        [
+                            "veggie-sticks-hummus",
+                            "Veggie Sticks & Hummus",
+                            "pexels-shkrabaanthony-5852261.jpg",
+                            150,
+                            10,
+                            5,
+                            7,
+                            17,
+                            true
+                        ],
+                        [
+                            "dark-chocolate-nuts",
+                            "Dark Chocolate & Nuts",
+                            "pexels-polina-tankilevitch-4110097.jpg",
+                            200,
+                            5,
+                            4,
+                            14,
+                            17,
+                            true
+                        ],
+                        [
+                            "baked-sweet-potato-chips",
+                            "Baked Sweet Potato Chips",
+                            "pexels-pexels-user-3503418-5233073.jpg",
+                            140,
+                            25,
+                            2,
+                            5,
+                            22,
+                            true
+                        ]
+                    ]
+                },
+                {
+                    label: "Drinks",
+                    icon: "fa-solid fa-glass-water",
+                    recipes: [
+                        ["green-smoothie", "Green Smoothie", "pexels-hilalbulbul-12604965.jpg", 160, 5, 3, 1, 35, true],
+                        [
+                            "berry-yogurt-smoothie",
+                            "Berry Yogurt Smoothie",
+                            "pexels-nicola-barts-7937399.jpg",
+                            220,
+                            5,
+                            12,
+                            5,
+                            32,
+                            true
+                        ],
+                        [
+                            "mango-banana-smoothie",
+                            "Mango Banana Smoothie",
+                            "pexels-ph-m-thanh-d-t-1295528-6493405.jpg",
+                            240,
+                            5,
+                            8,
+                            5,
+                            41,
+                            true
+                        ],
+                        [
+                            "lemon-cucumber-water",
+                            "Lemon Cucumber Water",
+                            "pexels-timur-weber-8679633.jpg",
+                            100,
+                            5,
+                            0,
+                            0,
+                            25,
+                            true
+                        ],
+                        [
+                            "carrot-orange-juice",
+                            "Carrot Orange Juice",
+                            "pexels-alkady-8228297.jpg",
+                            110,
+                            10,
+                            2,
+                            0,
+                            26,
+                            true
+                        ],
+                        [
+                            "matcha-oat-latte",
+                            "Matcha Oat Latte",
+                            "pexels-foodphotography-18794176.jpg",
+                            120,
+                            5,
+                            3,
+                            4,
+                            18,
+                            true
+                        ]
+                    ]
+                }
+            ];
+
+            const form = document.querySelector("#plannerForm");
+            const days = [...document.querySelectorAll("#dayButtons button")];
+            const mealCards = document.querySelectorAll("#mealList .meal-card");
+            const status = document.querySelector("#planStatus");
+
+            let selectedDay = 0;
+            let calorieTarget = 1800;
+            let week = [];
+
+            function buildWeek(goal, diet, target, previousWeek = [], firstDay = null) {
+                const eligible = mealGroups.map((group) =>
+                    group.recipes.filter((recipe) => diet !== "vegetarian" || recipe[8])
+                );
+                const combinations = eligible.reduce(
+                    (plans, recipes) => plans.flatMap((plan) => recipes.map((recipe) => [...plan, recipe])),
+                    [[]]
+                );
+                const planKey = (plan) => plan.map((recipe) => recipe[0]).join("|");
+                const candidates = combinations.map((plan) => ({
+                    plan,
+                    key: planKey(plan),
+                    calories: plan.reduce((total, recipe) => total + recipe[3], 0)
+                }));
+                const lower = Math.min(...candidates.map((candidate) => candidate.calories));
+                const upper = Math.max(...candidates.map((candidate) => candidate.calories));
+                const goalOffset = { maintain: 0, lighter: -120, heartier: 120 }[goal];
+                const preferredTotal = lower + (upper - lower) * ((target - 1500) / 700) + goalOffset;
+
+                const usedMenus = new Set();
+                const recipeUses = new Map();
+                const result = [];
+
+                for (let day = 0; day < days.length; day += 1) {
+                    let plan = day === 0 ? firstDay : null;
+
+                    if (!plan) {
+                        const previousMenu = previousWeek[day];
+                        const yesterday = result[day - 1];
+                        let bestScore = Infinity;
+
+                        // Each category changes from yesterday and from the previous plan for this day.
+                        for (const candidate of candidates) {
+                            if (usedMenus.has(candidate.key)) continue;
+                            const repeatsMeal = candidate.plan.some(
+                                (recipe, index) => recipe === yesterday?.[index] || recipe === previousMenu?.[index]
+                            );
+                            if (repeatsMeal) continue;
+
+                            const repeats = candidate.plan.reduce(
+                                (count, recipe) => count + (recipeUses.get(recipe[0]) || 0),
+                                0
+                            );
+                            const distance = Math.abs(candidate.calories - preferredTotal);
+                            const score = repeats * 3000 + distance + Math.random() * 80;
+                            if (score < bestScore) {
+                                plan = candidate.plan;
+                                bestScore = score;
+                            }
+                        }
+                    }
+
+                    usedMenus.add(planKey(plan));
+                    for (const recipe of plan) {
+                        recipeUses.set(recipe[0], (recipeUses.get(recipe[0]) || 0) + 1);
+                    }
+                    result.push(plan);
+                }
+
+                return result;
+            }
+
+            function showDay(day) {
+                selectedDay = day;
+                days.forEach((button, index) => {
+                    button.setAttribute("aria-pressed", String(index === day));
+                });
+
+                const totals = { calories: 0, protein: 0, fat: 0, carbs: 0 };
+
+                week[day].forEach((recipe, index) => {
+                    const [id, name, image, calories, minutes, protein, fat, carbs] = recipe;
+                    const group = mealGroups[index];
+                    const card = mealCards[index];
+
+                    card.querySelector(".meal-type i").className = group.icon;
+                    card.querySelector(".meal-type span").textContent = group.label;
+                    card.querySelector(".meal-photo").src = imageFolder + image;
+                    card.querySelector("h3").textContent = name;
+                    card.querySelector(".meal-calories").textContent = calories + " kcal";
+                    card.querySelector(".meal-time").textContent = minutes + " mins";
+
+                    const link = card.querySelector(".meal-link");
+                    link.href = detailsPage + "#" + id;
+                    link.setAttribute("aria-label", "Learn more about " + name);
+
+                    totals.calories += calories;
+                    totals.protein += protein;
+                    totals.fat += fat;
+                    totals.carbs += carbs;
+                });
+
+                document.querySelector("#intake").textContent = totals.calories + " / " + calorieTarget + " kcal";
+                document.querySelector("#protein").textContent = totals.protein + " g";
+                document.querySelector("#fat").textContent = totals.fat + " g";
+                document.querySelector("#carbs").textContent = totals.carbs + " g";
+                status.textContent = days[day].getAttribute("aria-label") + " meal plan displayed.";
+            }
+
+            // Start Monday with the featured recipes.
+            const referenceMonday = mealGroups.map((group) => group.recipes[0]);
+            week = buildWeek("maintain", "balanced", calorieTarget, [], referenceMonday);
+            showDay(0);
+
+            days.forEach((button) => {
+                button.addEventListener("click", () => showDay(Number(button.dataset.day)));
+            });
+
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                const options = new FormData(form);
+                calorieTarget = Number(options.get("calories"));
+                week = buildWeek(options.get("goal"), options.get("diet"), calorieTarget, week);
+                showDay(selectedDay);
+            });
+        </script>
+        <!-- Footer -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                let previousScrollY = window.scrollY;
+                let scrollingUp = false;
+
+                window.addEventListener(
+                    "scroll",
+                    () => {
+                        const scrollY = window.scrollY;
+                        if (scrollY !== previousScrollY) {
+                            scrollingUp = scrollY < previousScrollY;
+                            previousScrollY = scrollY;
+                        }
+                    },
+                    { passive: true }
+                );
+
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        for (const { target, isIntersecting } of entries) {
+                            // Reset offscreen elements immediately and skip entry motion going up.
+                            target.classList.toggle("aos-instant", !isIntersecting || scrollingUp);
+                            target.classList.toggle("aos-animate", isIntersecting);
+                        }
+                    },
+                    { rootMargin: "80px 0px" }
+                );
+
+                document.body.dataset.aosDuration = "1050";
+                document.body.dataset.aosEasing = "ease";
+                document.documentElement.classList.add("aos-ready");
+
+                for (const element of document.querySelectorAll("main [data-aos]")) {
+                    element.classList.add("aos-init");
+                    observer.observe(element);
+                }
+            }
+        </script>
+    </body>
+</html>

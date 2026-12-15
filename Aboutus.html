@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Us | Wellora</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&amp;family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="stylesheet" href="aboutus.css" />
+    <style>
+      /* Keep the content visible if the AOS script cannot load. */
+      html:not(.aos-ready) main [data-aos] {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg py-3" aria-label="Main navigation">
+      <div class="container px-3 px-md-4">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fst-italic" href="Home.html">
+          <img src="wellora-logo.svg" width="49" height="36" alt="" />
+          WELLORA
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mainMenu"
+          aria-controls="mainMenu"
+          aria-label="Open navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="offcanvas offcanvas-end" id="mainMenu" tabindex="-1" aria-labelledby="menuTitle">
+          <div class="offcanvas-header">
+            <h2 class="offcanvas-title h5" id="menuTitle">Menu</h2>
+            <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+
+          <div class="offcanvas-body align-items-lg-center">
+            <ul class="navbar-nav mx-lg-auto gap-lg-2 gap-xl-4">
+              <li class="nav-item">
+                <a class="nav-link" href="Home.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="aboutus.html" aria-current="page">About Us</a>
+              </li>
+              <li class="nav-item dropdown nav-split d-flex flex-wrap align-items-center">
+                <a class="nav-link nav-section-link" href="healthyguide.html">Healthy Guide</a>
+                <button
+                  class="nav-link dropdown-toggle dropdown-toggle-split d-inline-flex align-items-center justify-content-center"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-controls="guideLinks"
+                  aria-label="Healthy Guide submenu"></button>
+                <ul class="dropdown-menu" id="guideLinks">
+                  <li><a class="dropdown-item" href="healthyrecipes.html">Healthy Recipes</a></li>
+                  <li><a class="dropdown-item" href="mealplanner.html">Weekly Meal Planner</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown nav-split d-flex flex-wrap align-items-center">
+                <a class="nav-link nav-section-link" href="services.html">Our Services</a>
+                <button
+                  class="nav-link dropdown-toggle dropdown-toggle-split d-inline-flex align-items-center justify-content-center"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-controls="servicesLinks"
+                  aria-label="Our Services submenu"></button>
+                <ul class="dropdown-menu" id="servicesLinks">
+                  <li>
+                    <a class="dropdown-item" href="consultation.html">Consultation</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="blog.html">Blog</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact Us</a>
+              </li>
+            </ul>
+
+            <a class="nav-link d-flex align-items-center gap-2 p-2 mt-2 mt-lg-0" href="#" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <span class="d-lg-none">Search</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="about-page d-flex flex-column">
+      <!-- Replace the image src paths below with your own photo files. -->
+      <section
+        class="about-hero position-relative overflow-hidden d-flex align-items-center text-center text-white py-5">
+        <img
+          class="about-hero-photo position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+          src="Img/Aboutus%20Img1%20New.jpeg"
+          alt=""
+          onerror="this.hidden = true" />
+        <div class="container px-3 px-md-4 position-relative">
+          <div class="row justify-content-center">
+            <div class="col-md-9 col-lg-7" data-aos="fade" data-aos-offset="0">
+              <h1 class="display-5 fw-bold mb-3">OUR STORY</h1>
+              <p class="about-hero-intro mx-auto mb-0">
+                Wellora makes healthy eating and balanced living simple and enjoyable.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" aria-labelledby="mission-vision-title">
+        <div class="container px-3 px-md-4">
+          <div class="row g-0">
+            <div class="col-12">
+              <h2 class="fw-bold mb-4" id="mission-vision-title" data-aos="fade-up">Our Mission &amp; Vision</h2>
+              <div class="row align-items-center g-3 g-md-4">
+                <div class="col-12 col-md-5" data-aos="fade-right">
+                  <div class="ratio ratio-16x9 overflow-hidden rounded-2">
+                    <img
+                      class="about-story-photo img-fluid w-100 d-block object-fit-cover"
+                      src="Img/Aboutus%20Img%203%20New.jpeg"
+                      alt="A kitchen set up for meal preparation"
+                      loading="lazy"
+                      onerror="this.hidden = true" />
+                  </div>
+                </div>
+                <div class="col-12 col-md-7" data-aos="fade-up" data-aos-delay="100">
+                  <h3 class="h4 mb-2">Our Mission</h3>
+                  <p class="about-story-copy mb-0">
+                    To make healthy, nutrient-dense eating simple, deeply flavorful, and sustainable for busy modern
+                    lives—without compromise on ingredient purity.
+                  </p>
+                </div>
+              </div>
+              <div class="row align-items-center g-3 g-md-4 about-vision">
+                <div class="col-12 col-md-5 order-md-2" data-aos="fade-left">
+                  <div class="ratio ratio-16x9 overflow-hidden rounded-2">
+                    <img
+                      class="about-story-photo img-fluid w-100 d-block object-fit-cover"
+                      src="Img/Aboutus%20Img2%20New.jpeg"
+                      alt="A balanced meal made with whole foods"
+                      loading="lazy"
+                      onerror="this.hidden = true" />
+                  </div>
+                </div>
+                <div class="col-12 col-md-7 order-md-1 text-end" data-aos="fade-up" data-aos-delay="100">
+                  <h3 class="h4 mb-2">Our Vision</h3>
+                  <p class="about-story-copy mb-0">
+                    A healthier, happier, and more energized community empowered by real whole foods as daily
+                    preventative medicine.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" aria-labelledby="offer-title">
+        <div class="container px-3 px-md-4">
+          <div class="row g-0">
+            <div class="col-12">
+              <h2 class="fw-bold mb-3" id="offer-title" data-aos="fade-up">What We Offer</h2>
+              <p class="mb-4">
+                A complete wellness experience to help you eat better, plan smarter and live healthier.
+              </p>
+              <div class="row row-cols-1 row-cols-md-4 g-3">
+                <div class="col">
+                  <div class="about-offer h-100" data-aos="fade-up" data-aos-delay="0">
+                    <div class="ratio ratio-16x9 about-offer-frame" data-aos="zoom-in" data-aos-delay="0">
+                      <img
+                        class="object-fit-cover"
+                        src="Img/Home%20Img2%20New.jpg"
+                        alt=""
+                        loading="lazy"
+                        onerror="this.hidden = true" />
+                    </div>
+                    <h3 class="h6 mb-0"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Healthy Guide</h3>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="about-offer h-100" data-aos="fade-up" data-aos-delay="70">
+                    <div class="ratio ratio-16x9 about-offer-frame" data-aos="zoom-in" data-aos-delay="70">
+                      <img
+                        class="object-fit-cover"
+                        src="Img/Home%20Img%203%20New.jpeg"
+                        alt=""
+                        loading="lazy"
+                        onerror="this.hidden = true" />
+                    </div>
+                    <h3 class="h6 mb-0">
+                      <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Wellness Planner
+                    </h3>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="about-offer h-100" data-aos="fade-up" data-aos-delay="140">
+                    <div class="ratio ratio-16x9 about-offer-frame" data-aos="zoom-in" data-aos-delay="140">
+                      <img
+                        class="object-fit-cover"
+                        src="Img/Home%20Img4%20New.jpeg"
+                        alt=""
+                        loading="lazy"
+                        onerror="this.hidden = true" />
+                    </div>
+                    <h3 class="h6 mb-0"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Fitness Guide</h3>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="about-offer h-100" data-aos="fade-up" data-aos-delay="210">
+                    <div class="ratio ratio-16x9 about-offer-frame" data-aos="zoom-in" data-aos-delay="210">
+                      <img
+                        class="object-fit-cover"
+                        src="Img/Home%20Img%205%20New.jpeg"
+                        alt=""
+                        loading="lazy"
+                        onerror="this.hidden = true" />
+                    </div>
+                    <h3 class="h6 mb-0"><i class="fa-solid fa-user" aria-hidden="true"></i> Consultation</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="text-center mt-4">
+                <a class="btn btn-wellora" href="#wellora-standard">Explore Our Services</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="wellora-standard" aria-labelledby="standard-title">
+        <div class="container px-3 px-md-4">
+          <div class="row g-0">
+            <div class="col-12">
+              <h2 class="fw-bold mb-4" id="standard-title" data-aos="fade-up">
+                The Wellora Culinary &amp; Clinical Standard
+              </h2>
+              <div class="row row-cols-1 row-cols-md-2 g-3 g-lg-4">
+                <div class="col">
+                  <div class="about-standard text-center h-100 p-4" data-aos="fade-up" data-aos-delay="0">
+                    <h3 class="h5 mb-2">Nutritious Meals</h3>
+                    <p class="mb-0">Balanced macros, 30–55g bioavailable protein &amp; rich plant polyphenols.</p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="about-standard text-center h-100 p-4" data-aos="fade-up" data-aos-delay="70">
+                    <h3 class="h5 mb-2">Personalised Care</h3>
+                    <p class="mb-0">Tailored nutrition protocols for longevity, GLP-1 support, or athletic peak.</p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="about-standard text-center h-100 p-4" data-aos="fade-up" data-aos-delay="140">
+                    <h3 class="h5 mb-2">Trusted purity</h3>
+                    <p class="mb-0">100% seed-oil-free, refined-sugar-free &amp; sustainably sourced ingredients.</p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="about-standard text-center h-100 p-4" data-aos="fade-up" data-aos-delay="210">
+                    <h3 class="h5 mb-2">Glass Packaging</h3>
+                    <p class="mb-0">Zero microplastic leaching with our returnable borosilicate glass jar system.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" aria-labelledby="kitchen-title">
+        <div class="container px-3 px-md-4">
+          <div class="row g-0">
+            <div class="col-12">
+              <article
+                class="card about-kitchen border-0 rounded-2 overflow-hidden"
+                style="
+                  --bs-card-bg: #81895e;
+                  --bs-card-color: #fefae0;
+                  background-color: var(--bs-card-bg);
+                  color: var(--bs-card-color);
+                ">
+                <div class="ratio ratio-21x9 about-kitchen-frame" data-aos="zoom-in">
+                  <img
+                    class="object-fit-cover"
+                    src="Img/Aboutus%20Img%204.jpeg"
+                    alt="Chefs preparing food together in a kitchen"
+                    loading="lazy"
+                    onerror="this.hidden = true" />
+                </div>
+                <div class="about-kitchen-panel">
+                  <div class="about-kitchen-copy" data-aos="fade-up">
+                    <p class="about-kitchen-label mb-2">Small-batch kitchen craft</p>
+                    <h2 class="h5 fw-bold mb-3" id="kitchen-title">
+                      Cooked Like a Fine Bistro, Formulated Like a Clinic
+                    </h2>
+                    <p class="mb-0">
+                      In our Bangsar culinary studio, we slow-simmer organic bone broths for 18 hours, cold-press our
+                      own turmeric-ginger tonics every morning, and prepare sauces from roasted nuts, tahini, and fresh
+                      garden herbs—never gums, starches, or refined sugars.
+                    </p>
+                  </div>
+                  <dl
+                    class="about-kitchen-stats row row-cols-3 g-0 text-center border-top border-dark border-opacity-25 mb-0"
+                    data-aos="fade-up"
+                    data-aos-delay="100">
+                    <div class="col">
+                      <dt>Organic Leafy Greens</dt>
+                      <dd>450–550</dd>
+                    </div>
+                    <div class="col">
+                      <dt>Refined Cane Sugar</dt>
+                      <dd>0g</dd>
+                    </div>
+                    <div class="col">
+                      <dt>Plastic Containers Saved</dt>
+                      <dd>45k</dd>
+                    </div>
+                  </dl>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section about-team" aria-labelledby="team-title">
+        <div class="container px-3 px-md-4">
+          <div class="row g-0">
+            <div class="col-12">
+              <h2 class="fw-bold mb-4" id="team-title" data-aos="fade-up">Our Wellness &amp; Nutrition Team</h2>
+              <div class="row row-cols-1 row-cols-md-3 g-3 align-items-stretch">
+                <div class="col">
+                  <article class="about-team-card h-100 text-center" data-aos="fade-up" data-aos-delay="0">
+                    <div class="about-portrait mx-auto mb-3" aria-hidden="true">
+                      <span>RW</span>
+                      <img
+                        class="object-fit-cover rounded-circle"
+                        src="img/Photo4.png"
+                        alt=""
+                        width="128"
+                        height="128"
+                        loading="lazy"
+                        onerror="this.hidden = true" />
+                    </div>
+                    <h3 class="h5 mb-2">DR. RACHEL WONG</h3>
+                    <p class="about-team-role mb-2">Lead Clinical Dietitian</p>
+                    <p class="mb-0">Specializes in diabetes-friendly low-GI diets and sustainable weight management.</p>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="about-team-card h-100 text-center" data-aos="fade-up" data-aos-delay="70">
+                    <div class="about-portrait mx-auto mb-3" aria-hidden="true">
+                      <span>TK</span>
+                      <img
+                        class="object-fit-cover rounded-circle"
+                        src="Img/Photo5.png"
+                        alt=""
+                        width="128"
+                        height="128"
+                        loading="lazy"
+                        onerror="this.hidden = true" />
+                    </div>
+                    <h3 class="h5 mb-2">Tee Wea Kit</h3>
+                    <p class="about-team-role mb-2">Co-Founder &amp; CEO</p>
+                    <p class="mb-0">
+                      Designs beginner and senior-friendly home workouts for heart health and daily vitality.
+                    </p>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="about-team-card h-100 text-center" data-aos="fade-up" data-aos-delay="140">
+                    <div class="about-portrait mx-auto mb-3" aria-hidden="true">
+                      <span>HL</span>
+                      <img
+                        class="object-fit-cover rounded-circle"
+                        src="Img/Photo6.png"
+                        alt=""
+                        width="128"
+                        height="128"
+                        loading="lazy"
+                        onerror="this.hidden = true" />
+                    </div>
+                    <h3 class="h5 mb-2">HANNAH LIM</h3>
+                    <p class="about-team-role mb-2">Heart-Health &amp; Recipe Developer</p>
+                    <p class="mb-0">
+                      Crafts delicious low-sodium, whole-food recipes and easy cooking tutorial videos.
+                    </p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+      <div class="container">
+        <div class="row g-4 mb-4">
+          <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+            <a class="footer-brand d-inline-flex align-items-center gap-2 fw-bold fst-italic" href="Home.html">
+              <img src="wellora-logo.svg" width="49" height="36" alt="" />
+              WELLORA
+            </a>
+            <div class="footer-social d-flex gap-3 mt-3" role="group" aria-label="Wellora social links">
+              <a href="#" aria-label="Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="#" aria-label="Facebook">
+                <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="#" aria-label="Email">
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <h2 class="footer-title h6 mb-3">Quick Links</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="Home.html">Home</a></li>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="healthyguide.html">Healthy Guide</a></li>
+              <li><a href="#">Our Services</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <h2 class="footer-title h6 mb-3">Explore</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="healthyrecipes.html">Healthy Recipes</a></li>
+              <li><a href="mealplanner.html">Meal Planner</a></li>
+              <li><a href="#">Nutrition Consultation</a></li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+            <h2 class="footer-title h6 mb-3">Support</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="copyright small mb-0">&copy; 2026 Wellora. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let previousScrollY = window.scrollY;
+        let scrollingUp = false;
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            const scrollY = window.scrollY;
+            if (scrollY !== previousScrollY) {
+              scrollingUp = scrollY < previousScrollY;
+              previousScrollY = scrollY;
+            }
+          },
+          { passive: true }
+        );
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const { target, isIntersecting } of entries) {
+              // Reset offscreen elements immediately and skip entry motion going up.
+              target.classList.toggle("aos-instant", !isIntersecting || scrollingUp);
+              target.classList.toggle("aos-animate", isIntersecting);
+            }
+          },
+          { rootMargin: "80px 0px" }
+        );
+
+        document.body.dataset.aosDuration = "1050";
+        document.body.dataset.aosEasing = "ease";
+        document.documentElement.classList.add("aos-ready");
+
+        for (const element of document.querySelectorAll("main [data-aos], .footer [data-aos]")) {
+          element.classList.add("aos-init");
+          observer.observe(element);
+        }
+      }
+    </script>
+  </body>
+</html>

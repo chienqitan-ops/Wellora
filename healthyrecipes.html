@@ -1,0 +1,1415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Healthy Recipes | Wellora</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&amp;family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="stylesheet" href="healthyrecipes.css" />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg py-3" aria-label="Main navigation">
+      <div class="container px-3 px-md-4">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fst-italic" href="index.html">
+          <img src="wellora-logo.svg" width="49" height="36" alt="" />
+          WELLORA
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mainMenu"
+          aria-controls="mainMenu"
+          aria-label="Open navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="offcanvas offcanvas-end" id="mainMenu" tabindex="-1" aria-labelledby="menuTitle">
+          <div class="offcanvas-header">
+            <h2 class="offcanvas-title h5" id="menuTitle">Menu</h2>
+            <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+
+          <div class="offcanvas-body align-items-lg-center">
+            <ul class="navbar-nav mx-lg-auto gap-lg-2 gap-xl-4">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="aboutus.html">About Us</a>
+              </li>
+              <li class="nav-item dropdown nav-split d-flex flex-wrap align-items-center">
+                <a class="nav-link nav-section-link active" href="healthyrecipes.html" aria-current="page"
+                  >Healthy Recipes</a
+                >
+                <button
+                  class="nav-link dropdown-toggle dropdown-toggle-split d-inline-flex align-items-center justify-content-center"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-controls="guideLinks"
+                  aria-label="Healthy Recipes submenu"></button>
+                <ul class="dropdown-menu" id="guideLinks">
+                  <li><a class="dropdown-item" href="healthyguide.html">Healthy Guide</a></li>
+                  <li><a class="dropdown-item" href="mealplanner.html">Weekly Meal Planner</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown nav-split d-flex flex-wrap align-items-center">
+                <a class="nav-link nav-section-link" href="services.html">Our Services</a>
+                <button
+                  class="nav-link dropdown-toggle dropdown-toggle-split d-inline-flex align-items-center justify-content-center"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-controls="servicesLinks"
+                  aria-label="Our Services submenu"></button>
+                <ul class="dropdown-menu" id="servicesLinks">
+                  <li>
+                    <a class="dropdown-item" href="consultation.html">Consultation</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="blog.html">Blog</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.css">Contact Us</a>
+              </li>
+            </ul>
+
+            <a class="nav-link d-flex align-items-center gap-2 p-2 mt-2 mt-lg-0" href="#" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <span class="d-lg-none">Search</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="recipes-page">
+      <!-- Hero -->
+      <section class="recipes-hero position-relative overflow-hidden d-flex align-items-center text-center text-white">
+        <img
+          class="recipes-banner-img position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+          src="./Website Picture/pexels-sule-1190008202-36471997.jpg"
+          alt="" />
+
+        <div class="container position-relative py-5">
+          <div class="row">
+            <div class="col-12">
+              <h1 class="display-5 fw-bold mb-3" data-aos="fade-up">HEALTHY RECIPES</h1>
+              <p class="recipes-intro mx-auto mb-0" data-aos="fade-up" data-aos-delay="150">
+                Discover nutritious and delicious recipes for a healthier and more balanced lifestyle.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container px-3 px-md-4 py-5">
+        <div class="row g-0">
+          <div class="col-12">
+            <!-- Meal categories -->
+            <div class="meal-picker" role="group" aria-label="Meal categories">
+              <input class="visually-hidden" type="radio" name="meal" id="pick-breakfast" checked />
+              <input class="visually-hidden" type="radio" name="meal" id="pick-lunch" />
+              <input class="visually-hidden" type="radio" name="meal" id="pick-dinner" />
+              <input class="visually-hidden" type="radio" name="meal" id="pick-snacks" />
+              <input class="visually-hidden" type="radio" name="meal" id="pick-drinks" />
+
+              <div class="recipe-categories d-grid gap-1 mx-auto mb-4 p-2 rounded-4">
+                <label class="btn rounded-pill" for="pick-breakfast">Breakfast</label>
+                <label class="btn rounded-pill" for="pick-lunch">Lunch</label>
+                <label class="btn rounded-pill" for="pick-dinner">Dinner</label>
+                <label class="btn rounded-pill" for="pick-snacks">Snacks</label>
+                <label class="btn rounded-pill" for="pick-drinks">Drinks</label>
+              </div>
+
+              <div class="meal-panel" id="panel-breakfast">
+                <!-- Breakfast banner -->
+                <section
+                  class="breakfast-banner overflow-hidden rounded-4 mb-4"
+                  data-aos="zoom-in"
+                  id="breakfastBanner"
+                  aria-labelledby="breakfastTitle">
+                  <div class="breakfast-photo position-relative d-flex align-items-center justify-content-center">
+                    <img
+                      class="recipes-banner-img position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+                      src="./Website Picture/pexels-1300291655-24532332.jpg"
+                      alt="breakfast-banner" />
+                    <h2 class="position-relative text-white fw-bold mb-0" id="breakfastTitle">Breakfast</h2>
+                  </div>
+                  <p class="text-center p-3 mb-0">Healthy and energising meals to kickstart your day.</p>
+                </section>
+
+                <!-- Breakfast recipe cards -->
+                <div class="recipe-grid row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 g-lg-4" id="recipeGrid">
+                  <article
+                    id="avocado-egg-toast"
+                    class="col"
+                    data-meal="Breakfast"
+                    data-aos="fade-up"
+                    data-aos-delay="0">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-nicola-barts-7936959.jpg"
+                          alt="Avocado toast topped with a fried egg" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Favourite Avocado Egg Toast" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Avocado Egg Toast</h3>
+                          <span class="recipe-calories">280 kcal</span>
+                        </div>
+                        <p class="recipe-description">Crispy toast with creamy avocado and a perfectly cooked egg.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 10 mins</span>
+                            <a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#avocado-egg-toast"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">Mash avocado onto toast and top with a fried egg.</p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article
+                    id="oatmeal-bowl-with-berries"
+                    class="col"
+                    data-meal="Breakfast"
+                    data-aos="fade-up"
+                    data-aos-delay="100">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-karola-g-4736807.jpg"
+                          alt="Oatmeal topped with berries and banana" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Favourite Oatmeal Bowl With Berries" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Oatmeal Bowl With Berries</h3>
+                          <span class="recipe-calories">320 kcal</span>
+                        </div>
+                        <p class="recipe-description">Creamy oats topped with fresh berries and crunchy nuts.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 10 mins</span>
+                            <a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#oatmeal-bowl-with-berries"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Cook rolled oats and top with berries, banana slices, and chopped nuts.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article
+                    id="greek-yogurt-with-fruits"
+                    class="col"
+                    data-meal="Breakfast"
+                    data-aos="fade-up"
+                    data-aos-delay="200">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-chetanvlad-3212808.jpg"
+                          alt="Greek yogurt with fruit and nuts" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Favourite Greek Yogurt With Fruits" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Greek Yogurt With Fruits</h3>
+                          <span class="recipe-calories">280 kcal</span>
+                        </div>
+                        <p class="recipe-description">
+                          Creamy Greek yogurt topped with fresh fruits for a refreshing breakfast.
+                        </p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 10 mins</span>
+                            <a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#greek-yogurt-with-fruits"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">Spoon plain Greek yogurt into a bowl and add sliced fruit and nuts.</p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="banana-pancakes" class="col" data-meal="Breakfast" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-gabby-k-7144977.jpg"
+                          alt="A stack of pancakes topped with sliced banana" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Favourite Banana Pancakes" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Banana Pancakes</h3>
+                          <span class="recipe-calories">320 kcal</span>
+                        </div>
+                        <p class="recipe-description">
+                          Fluffy banana pancakes made with ripe bananas for a naturally sweet breakfast.
+                        </p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 10 mins</span>
+                            <a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#banana-pancakes"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Add mashed banana to pancake batter and cook small spoonfuls in a pan.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article
+                    id="egg-veggie-muffin"
+                    class="col"
+                    data-meal="Breakfast"
+                    data-aos="fade-up"
+                    data-aos-delay="100">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-eat-kubba-15863701-7935283.jpg"
+                          alt="Breakfast muffins on a cooling rack" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Favourite Egg and Veggie Muffin" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Egg &amp; Veggie Muffin</h3>
+                          <span class="recipe-calories">280 kcal</span>
+                        </div>
+                        <p class="recipe-description">
+                          Fluffy egg muffins packed with fresh vegetables for a nutritious breakfast.
+                        </p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 10 mins</span>
+                            <a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#egg-veggie-muffin"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Mix beaten eggs with chopped vegetables and bake in a muffin tin until set.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article
+                    id="wholegrain-breakfast-wrap"
+                    class="col"
+                    data-meal="Breakfast"
+                    data-aos="fade-up"
+                    data-aos-delay="200">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/the-fry-family-food-co-bA4AIZwauxc-unsplash.jpg"
+                          alt="A wholegrain wrap filled with eggs and vegetables" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Favourite Wholegrain Breakfast Wrap" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Wholegrain Breakfast Wrap</h3>
+                          <span class="recipe-calories">320 kcal</span>
+                        </div>
+                        <p class="recipe-description">
+                          A wholesome wholegrain wrap filled with eggs and fresh vegetables.
+                        </p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 10 mins</span>
+                            <a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#wholegrain-breakfast-wrap"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Fill a warm wholegrain tortilla with scrambled eggs and sliced vegetables, then roll it up.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+              <!-- End Breakfast panel -->
+
+              <!-- Lunch -->
+              <div class="meal-panel" id="panel-lunch">
+                <section
+                  class="breakfast-banner overflow-hidden rounded-4 mb-4"
+                  data-aos="zoom-in"
+                  aria-labelledby="lunch-title">
+                  <div class="breakfast-photo position-relative d-flex align-items-center justify-content-center">
+                    <img
+                      class="recipes-banner-img position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+                      src="./Website Picture/pexels-105648863-10506640.jpg"
+                      alt="" />
+                    <h2 class="position-relative text-white fw-bold mb-0" id="lunch-title">Lunch</h2>
+                  </div>
+                  <p class="text-center p-3 mb-0">Nutritious and satisfying meals to keep you going.</p>
+                </section>
+
+                <div class="recipe-grid row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 g-lg-4">
+                  <article id="grilled-chicken-salad" class="col" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-efeburakbaydar-35290619.jpg"
+                          alt="Grilled chicken salad" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Grilled Chicken Salad" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Grilled Chicken Salad</h3>
+                          <span class="recipe-calories">450 kcal</span>
+                        </div>
+                        <p class="recipe-description">Tender grilled chicken with fresh greens and a light dressing.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 20 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#grilled-chicken-salad"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">Slice grilled chicken and serve it over greens with lemon dressing.</p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="quinoa-veggie-bowl" class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-shkrabaanthony-6823330.jpg"
+                          alt="Quinoa and vegetable bowl" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Quinoa Veggie Bowl" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Quinoa Veggie Bowl</h3>
+                          <span class="recipe-calories">280 kcal</span>
+                        </div>
+                        <p class="recipe-description">Quinoa, chickpeas, and fresh vegetables in one bowl.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 20 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#quinoa-veggie-bowl"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Toss cooked quinoa, chickpeas, and chopped vegetables with olive oil and lemon.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="baked-salmon-vegetables" class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-shameel-mukkath-3421394-5639496.jpg"
+                          alt="Baked salmon with vegetables" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Baked Salmon &amp; Vegetables" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Baked Salmon &amp; Vegetables</h3>
+                          <span class="recipe-calories">280 kcal</span>
+                        </div>
+                        <p class="recipe-description">Oven-baked salmon with seasonal vegetables and lemon.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 20 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#baked-salmon-vegetables"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Roast the salmon with lemon until it reaches 63°C (145°F) and serve with the vegetables.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="healthy-fried-rice" class="col" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-nadin-sh-78971847-29160634.jpg"
+                          alt="Fried rice with vegetables" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Healthy Fried Rice" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Healthy Fried Rice</h3>
+                          <span class="recipe-calories">430 kcal</span>
+                        </div>
+                        <p class="recipe-description">A lighter fried rice with mixed vegetables and a fried egg.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 20 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#healthy-fried-rice"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Stir-fry cooked rice with mixed vegetables and top it with a fried egg.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="soba-noodle-bowl" class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-snapwire-286283.jpg"
+                          alt="Soba noodles with vegetables" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Soba Noodle Bowl" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Soba Noodle Bowl</h3>
+                          <span class="recipe-calories">400 kcal</span>
+                        </div>
+                        <p class="recipe-description">Soba noodles with grilled chicken and fresh vegetables.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 20 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#soba-noodle-bowl"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Toss cooked soba with sliced grilled chicken, vegetables, and sesame dressing.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="stir-fried-tofu-with-broccoli" class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-alesiakozik-6120242.jpg"
+                          alt="Stir-fried tofu with broccoli" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Stir-fried Tofu with Broccoli" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Stir-fried Tofu with Broccoli</h3>
+                          <span class="recipe-calories">320 kcal</span>
+                        </div>
+                        <p class="recipe-description">Golden tofu tossed with broccoli and a savory sauce.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 15 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#stir-fried-tofu-with-broccoli"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Brown the tofu, stir-fry the broccoli, and toss both with garlic and soy sauce.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Dinner -->
+              <div class="meal-panel" id="panel-dinner">
+                <section
+                  class="breakfast-banner overflow-hidden rounded-4 mb-4"
+                  data-aos="zoom-in"
+                  aria-labelledby="dinner-title">
+                  <div class="breakfast-photo position-relative d-flex align-items-center justify-content-center">
+                    <img
+                      class="recipes-banner-img position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+                      src="Website%20Picture/pexels-nico-ovalle-1615803602-27521305.jpg"
+                      alt="" />
+                    <h2 class="position-relative text-white fw-bold mb-0" id="dinner-title">Dinner</h2>
+                  </div>
+                  <p class="text-center p-3 mb-0">Balanced and wholesome meals to end your day right.</p>
+                </section>
+
+                <div class="recipe-grid row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 g-lg-4">
+                  <article id="lemon-herb-chicken" class="col" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-eiliv-aceron-29416110-6896080.jpg"
+                          alt="Chicken with lemon and herbs" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Lemon Herb Chicken" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Lemon Herb Chicken</h3>
+                          <span class="recipe-calories">420 kcal</span>
+                        </div>
+                        <p class="recipe-description">Tender chicken seasoned with fresh herbs and zesty lemon.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 30 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#lemon-herb-chicken"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Season chicken with lemon and herbs, then roast until it reaches 74°C (165°F).
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="garlic-shrimp-pasta" class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-solodsha-7664088.jpg"
+                          alt="Garlic shrimp pasta" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Garlic Shrimp Pasta" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Garlic Shrimp Pasta</h3>
+                          <span class="recipe-calories">280 kcal</span>
+                        </div>
+                        <p class="recipe-description">Juicy shrimp tossed with pasta in a flavourful garlic sauce.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 20 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#garlic-shrimp-pasta"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Sauté garlic and shrimp until the shrimp are opaque, then toss with cooked pasta.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="stuffed-bell-peppers" class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/eliezer-sanchez-RpFBVB6l44Y-unsplash.jpg"
+                          alt="Stuffed bell peppers" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Stuffed Bell Peppers" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Stuffed Bell Peppers</h3>
+                          <span class="recipe-calories">500 kcal</span>
+                        </div>
+                        <p class="recipe-description">Colourful bell peppers filled with grains and vegetables.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 25 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#stuffed-bell-peppers"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Fill halved peppers with cooked grains and vegetables, then bake until tender.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="mushroom-spinach-risotto" class="col" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-max-griss-16866522-6406460.jpg"
+                          alt="Mushroom and spinach risotto" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Mushroom Spinach Risotto" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Mushroom Spinach Risotto</h3>
+                          <span class="recipe-calories">320 kcal</span>
+                        </div>
+                        <p class="recipe-description">Creamy rice with mushrooms and fresh spinach.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 30 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#mushroom-spinach-risotto"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Cook rice with mushrooms, add warm stock gradually, and stir in spinach at the end.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="beef-veggie-stir-fry" class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/mariah-hewines-2HiD40EGVZU-unsplash.jpg"
+                          alt="Beef and vegetable stir-fry" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Beef &amp; Veggie Stir-Fry" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Beef &amp; Veggie Stir-Fry</h3>
+                          <span class="recipe-calories">460 kcal</span>
+                        </div>
+                        <p class="recipe-description">Tender beef tossed with colourful fresh vegetables.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 20 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#beef-veggie-stir-fry"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Stir-fry thin slices of beef and vegetables, then toss with ginger and soy sauce.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="sweet-potato-bowl" class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-damir-mijailovic-1921088-5612346.jpg"
+                          alt="Sweet potato bowl" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Sweet Potato Bowl" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Sweet Potato Bowl</h3>
+                          <span class="recipe-calories">380 kcal</span>
+                        </div>
+                        <p class="recipe-description">Roasted sweet potatoes with chickpeas and greens.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 15 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#sweet-potato-bowl"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Combine pre-roasted sweet potatoes with chickpeas and greens, then add lemon dressing.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Snacks -->
+              <div class="meal-panel" id="panel-snacks">
+                <section
+                  class="breakfast-banner overflow-hidden rounded-4 mb-4"
+                  data-aos="zoom-in"
+                  aria-labelledby="snacks-title">
+                  <div class="breakfast-photo position-relative d-flex align-items-center justify-content-center">
+                    <img
+                      class="recipes-banner-img position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+                      src="Website%20Picture/pexels-helia-ghaharian-43042372-9962880.jpg"
+                      alt="" />
+                    <h2 class="position-relative text-white fw-bold mb-0" id="snacks-title">Snacks</h2>
+                  </div>
+                  <p class="text-center p-3 mb-0">Simple and healthy bites to curb your hunger.</p>
+                </section>
+
+                <div class="recipe-grid row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 g-lg-4">
+                  <article id="oat-energy-balls" class="col" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-deepa-gopinath-7162909-6306540.jpg"
+                          alt="Oat energy balls" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Oat Energy Balls" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Oat Energy Balls</h3>
+                          <span class="recipe-calories">160 kcal</span>
+                        </div>
+                        <p class="recipe-description">Bite-sized snacks made with oats and peanut butter.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 10 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#oat-energy-balls"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">Mix oats with peanut butter, roll into balls, and chill until firm.</p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="chia-pudding" class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-bestasya-9022035.jpg"
+                          alt="Chia pudding with berries" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Chia Pudding" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Chia Pudding</h3>
+                          <span class="recipe-calories">180 kcal</span>
+                        </div>
+                        <p class="recipe-description">Creamy chia pudding topped with fresh berries.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 5 mins prep</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#chia-pudding"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Stir chia seeds into milk, refrigerate until thickened, and top with berries.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="apple-peanut-butter" class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/sheri-silver-zBdYOipnD9s-unsplash.jpg"
+                          alt="Sliced apple and peanut butter" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Apple &amp; Peanut Butter" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Apple &amp; Peanut Butter</h3>
+                          <span class="recipe-calories">190 kcal</span>
+                        </div>
+                        <p class="recipe-description">Crisp apple slices served with creamy peanut butter.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 5 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#apple-peanut-butter"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">Slice an apple and serve it with peanut butter for dipping.</p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="veggie-sticks-hummus" class="col" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-shkrabaanthony-5852261.jpg"
+                          alt="Vegetable sticks and hummus" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Veggie Sticks &amp; Hummus" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Veggie Sticks &amp; Hummus</h3>
+                          <span class="recipe-calories">150 kcal</span>
+                        </div>
+                        <p class="recipe-description">Crunchy vegetables paired with creamy hummus.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 10 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#veggie-sticks-hummus"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">Cut carrots, cucumber, and peppers into sticks and serve with hummus.</p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="dark-chocolate-nuts" class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-polina-tankilevitch-4110097.jpg"
+                          alt="Dark chocolate and nuts" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Dark Chocolate &amp; Nuts" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Dark Chocolate &amp; Nuts</h3>
+                          <span class="recipe-calories">200 kcal</span>
+                        </div>
+                        <p class="recipe-description">A satisfying mix of nuts and dark chocolate.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 5 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#dark-chocolate-nuts"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">Break dark chocolate into pieces and mix with unsalted nuts.</p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="baked-sweet-potato-chips" class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-pexels-user-3503418-5233073.jpg"
+                          alt="Baked sweet potato chips" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Baked Sweet Potato Chips" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Baked Sweet Potato Chips</h3>
+                          <span class="recipe-calories">140 kcal</span>
+                        </div>
+                        <p class="recipe-description">Crispy oven-baked sweet potato slices.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 25 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#baked-sweet-potato-chips"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Slice sweet potato thinly, brush with oil, and bake in a single layer until crisp.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Drinks -->
+              <div class="meal-panel" id="panel-drinks">
+                <section
+                  class="breakfast-banner overflow-hidden rounded-4 mb-4"
+                  data-aos="zoom-in"
+                  aria-labelledby="drinks-title">
+                  <div class="breakfast-photo position-relative d-flex align-items-center justify-content-center">
+                    <img
+                      class="recipes-banner-img position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+                      src="Website%20Picture/pexels-mikhail-nilov-6740810.jpg"
+                      alt="" />
+                    <h2 class="position-relative text-white fw-bold mb-0" id="drinks-title">Drinks</h2>
+                  </div>
+                  <p class="text-center p-3 mb-0">Refreshing and nourishing drinks for a healthier you.</p>
+                </section>
+
+                <div class="recipe-grid row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 g-lg-4">
+                  <article id="green-smoothie" class="col" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-hilalbulbul-12604965.jpg"
+                          alt="Green smoothie" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Green Smoothie" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Green Smoothie</h3>
+                          <span class="recipe-calories">160 kcal</span>
+                        </div>
+                        <p class="recipe-description">A refreshing blend of spinach, apple and banana.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 5 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#green-smoothie"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">Blend spinach, chopped apple, banana, and cold water until smooth.</p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="berry-yogurt-smoothie" class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website Picture/pexels-nicola-barts-7937399.jpg"
+                          alt="Berry yogurt smoothie" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Berry Yogurt Smoothie" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Berry Yogurt Smoothie</h3>
+                          <span class="recipe-calories">220 kcal</span>
+                        </div>
+                        <p class="recipe-description">A creamy blend of mixed berries and yogurt.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 5 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#berry-yogurt-smoothie"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Blend mixed berries with plain yogurt and add milk to adjust the thickness.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="mango-banana-smoothie" class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-ph-m-thanh-d-t-1295528-6493405.jpg"
+                          alt="Mango banana smoothie" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Mango Banana Smoothie" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Mango Banana Smoothie</h3>
+                          <span class="recipe-calories">240 kcal</span>
+                        </div>
+                        <p class="recipe-description">A tropical blend of mango, banana and milk.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 5 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#mango-banana-smoothie"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">Blend mango, banana, and milk until smooth, then serve chilled.</p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="lemon-cucumber-water" class="col" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-timur-weber-8679633.jpg"
+                          alt="Water with lemon and cucumber" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Lemon Cucumber Water" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Lemon Cucumber Water</h3>
+                          <span class="recipe-calories">100 kcal</span>
+                        </div>
+                        <p class="recipe-description">Refreshing water infused with lemon and cucumber.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 5 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#lemon-cucumber-water"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">Add lemon and cucumber slices to cold water and serve over ice.</p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="carrot-orange-juice" class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-alkady-8228297.jpg"
+                          alt="Carrot orange juice" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Carrot Orange Juice" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Carrot Orange Juice</h3>
+                          <span class="recipe-calories">110 kcal</span>
+                        </div>
+                        <p class="recipe-description">A vibrant blend of fresh carrots and oranges.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 10 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#carrot-orange-juice"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">
+                            Juice scrubbed carrots and peeled oranges, then stir and serve chilled.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article id="matcha-oat-latte" class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card recipe-preview rounded-4 overflow-hidden h-100">
+                      <div class="position-relative">
+                        <img
+                          class="card-img-top object-fit-cover"
+                          src="./Website%20Picture/pexels-foodphotography-18794176.jpg"
+                          alt="Matcha oat latte" />
+                        <label class="recipe-heart">
+                          <input type="checkbox" aria-label="Like Matcha Oat Latte" />
+                          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        </label>
+                      </div>
+                      <div class="card-body">
+                        <div class="recipe-title-row">
+                          <h3 class="h6 mb-0">Matcha Oat Latte</h3>
+                          <span class="recipe-calories">120 kcal</span>
+                        </div>
+                        <p class="recipe-description">Smooth matcha blended with creamy oat milk.</p>
+                        <details class="recipe-details">
+                          <summary class="recipe-action">
+                            <span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i> 5 mins</span
+                            ><a
+                              class="recipe-learn text-decoration-none"
+                              href="./healthyrecipesdetails.html#matcha-oat-latte"
+                              >Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                            ></a>
+                          </summary>
+                          <p class="mt-2 mb-0">Whisk matcha with a little warm water, then add oat milk.</p>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+            <!-- End meal picker -->
+          </div>
+        </div>
+      </div>
+      <!-- End content container -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+      <div class="container">
+        <div class="row g-4 mb-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a class="footer-brand d-inline-flex align-items-center gap-2 fw-bold fst-italic" href="index.html">
+              <img src="wellora-logo.svg" width="49" height="36" alt="" />
+              WELLORA
+            </a>
+            <div class="footer-social d-flex gap-3 mt-3" role="group" aria-label="Wellora social links">
+              <a href="#" aria-label="Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="#" aria-label="Facebook">
+                <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="#" aria-label="Email">
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <h2 class="footer-title h6 mb-3">Quick Links</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="healthy-guide.html">Healthy Guide</a></li>
+              <li><a href="#">Our Services</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <h2 class="footer-title h6 mb-3">Explore</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="#healthy-recipes">Healthy Recipes</a></li>
+              <li><a href="./mealplanner.html">Meal Planner</a></li>
+              <li><a href="#">Nutrition Consultation</a></li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <h2 class="footer-title h6 mb-3">Support</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="copyright small mb-0">&copy; 2026 Wellora. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function openRecipeCategory() {
+        const panelId = window.location.hash.slice(1);
+        if (!/^panel-(lunch|dinner|snacks|drinks)$/.test(panelId)) return;
+
+        const picker = document.getElementById(panelId.replace("panel-", "pick-"));
+        const panel = document.getElementById(panelId);
+        if (picker && panel) {
+          picker.checked = true;
+          panel.scrollIntoView();
+        }
+      }
+
+      openRecipeCategory();
+      window.addEventListener("hashchange", openRecipeCategory);
+      window.addEventListener("pageshow", openRecipeCategory);
+    </script>
+    <script>
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let previousScrollY = window.scrollY;
+        let scrollingUp = false;
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            const scrollY = window.scrollY;
+            if (scrollY !== previousScrollY) {
+              scrollingUp = scrollY < previousScrollY;
+              previousScrollY = scrollY;
+            }
+          },
+          { passive: true }
+        );
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const { target, isIntersecting } of entries) {
+              // Reset offscreen elements immediately and skip entry motion going up.
+              target.classList.toggle("aos-instant", !isIntersecting || scrollingUp);
+              target.classList.toggle("aos-animate", isIntersecting);
+            }
+          },
+          { rootMargin: "80px 0px" }
+        );
+
+        document.body.dataset.aosDuration = "1050";
+        document.body.dataset.aosEasing = "ease";
+        document.documentElement.classList.add("aos-ready");
+
+        for (const element of document.querySelectorAll("main [data-aos]")) {
+          element.classList.add("aos-init");
+          observer.observe(element);
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Personal Nutrition Consultation | Wellora</title>
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&amp;family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
+        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+        <link rel="stylesheet" href="consultation.css" />
+        <style>
+            /* Keep the content visible if the AOS script cannot load. */
+            html:not(.aos-ready) main [data-aos] {
+                opacity: 1;
+                transform: none;
+            }
+        </style>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg py-3" aria-label="Main navigation">
+            <div class="container px-3 px-md-4">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fst-italic" href="Home.html">
+                    <img src="wellora-logo.svg" width="49" height="36" alt="" />
+                    WELLORA
+                </a>
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#mainMenu"
+                    aria-controls="mainMenu"
+                    aria-label="Open navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="offcanvas offcanvas-end" id="mainMenu" tabindex="-1" aria-labelledby="menuTitle">
+                    <div class="offcanvas-header">
+                        <h2 class="offcanvas-title h5" id="menuTitle">Menu</h2>
+                        <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <div class="offcanvas-body align-items-lg-center">
+                        <ul class="navbar-nav mx-lg-auto gap-lg-2 gap-xl-4">
+                            <li class="nav-item">
+                                <a class="nav-link" href="Home.html">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="aboutus.html">About Us</a>
+                            </li>
+                            <li class="nav-item dropdown nav-split d-flex flex-wrap align-items-center">
+                                <a class="nav-link nav-section-link" href="healthyguide.html">Healthy Guide</a>
+                                <button
+                                    class="nav-link dropdown-toggle dropdown-toggle-split d-inline-flex align-items-center justify-content-center"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    aria-controls="guideLinks"
+                                    aria-label="Healthy Guide submenu"></button>
+                                <ul class="dropdown-menu" id="guideLinks">
+                                    <li><a class="dropdown-item" href="healthyrecipes.html">Healthy Recipes</a></li>
+                                    <li><a class="dropdown-item" href="mealplanner.html">Weekly Meal Planner</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown nav-split d-flex flex-wrap align-items-center">
+                                <a class="nav-link nav-section-link active" href="consultation.html" aria-current="page"
+                                    >Consultation</a
+                                >
+                                <button
+                                    class="nav-link dropdown-toggle dropdown-toggle-split d-inline-flex align-items-center justify-content-center"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    aria-controls="servicesLinks"
+                                    aria-label="Consultation submenu"></button>
+                                <ul class="dropdown-menu" id="servicesLinks">
+                                    <li>
+                                        <a class="dropdown-item" href="services.html">Our Services</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="blog.html">Blog</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="contact.html">Contact Us</a>
+                            </li>
+                        </ul>
+
+                        <a
+                            class="nav-link d-flex align-items-center gap-2 p-2 mt-2 mt-lg-0"
+                            href="#"
+                            aria-label="Search">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <span class="d-lg-none">Search</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="consult-page">
+            <section class="consult-hero text-center text-white">
+                <!-- Save the banner and portraits in Website Picture beside this HTML file. -->
+                <img
+                    src="Img/c372cc2e-c8d5-42a5-9248-6b0ce3584763.webp"
+                    alt=""
+                    fetchpriority="high"
+                    onerror="this.hidden=true" />
+                <div class="container position-relative py-5">
+                    <h1 class="display-5 fw-bold mb-3" data-aos="fade-up">Personal Nutrition Consultation</h1>
+                    <p class="mx-auto mb-0" data-aos="fade-up" data-aos-delay="150">
+                        Follow 3 simple steps below: choose your nutritionist, select a suitable consultation package,
+                        and pick your preferred appointment time to check out.
+                    </p>
+                </div>
+            </section>
+
+            <form class="container px-3 px-md-4" id="consultation-form">
+                <div class="consult-booking">
+                    <div class="consult-steps">
+                        <fieldset>
+                            <legend class="consult-heading" data-aos="fade-up">1. Choose Your Nutritionist</legend>
+                            <div class="row row-cols-1 row-cols-md-3 g-3">
+                                <div class="col" data-aos="zoom-in" data-aos-delay="0">
+                                    <input
+                                        class="btn-check"
+                                        type="radio"
+                                        name="specialist"
+                                        id="specialist-1"
+                                        value="Dr. Rachel Wong"
+                                        checked />
+                                    <label class="consult-choice" for="specialist-1">
+                                        <img
+                                            class="consult-portrait"
+                                            src="Img/Photo4.png"
+                                            alt=""
+                                            width="64"
+                                            height="64"
+                                            decoding="async"
+                                            onerror="this.hidden=true" />
+                                        <strong>Dr. Rachel Wong</strong><span>Diabetes &amp; Weight Care</span
+                                        ><span>11 yrs exp – Low-GI &amp; metabolic nutrition</span>
+                                    </label>
+                                </div>
+                                <div class="col" data-aos="zoom-in" data-aos-delay="100">
+                                    <input
+                                        class="btn-check"
+                                        type="radio"
+                                        name="specialist"
+                                        id="specialist-2"
+                                        value="Dr. Hannah Lim" />
+                                    <label class="consult-choice" for="specialist-2">
+                                        <img
+                                            class="consult-portrait"
+                                            src="Img/Photo5.png"
+                                            alt=""
+                                            width="64"
+                                            height="64"
+                                            decoding="async"
+                                            onerror="this.hidden=true" />
+                                        <strong>Dr. Hannah Lim</strong><span>Diabetes &amp; Weight Care</span
+                                        ><span>8 yrs exp – DASH &amp; low-sodium meal design</span>
+                                    </label>
+                                </div>
+                                <div class="col" data-aos="zoom-in" data-aos-delay="200">
+                                    <input
+                                        class="btn-check"
+                                        type="radio"
+                                        name="specialist"
+                                        id="specialist-3"
+                                        value="Dr. Tee Wea Kit" />
+                                    <label class="consult-choice" for="specialist-3">
+                                        <img
+                                            class="consult-portrait"
+                                            src="img/Photo6.png"
+                                            alt=""
+                                            width="64"
+                                            height="64"
+                                            decoding="async"
+                                            onerror="this.hidden=true" />
+                                        <strong>Dr. Tee Wea Kit</strong><span>Diabetes &amp; Weight Care</span
+                                        ><span>9 yrs exp – Balanced diet &amp; light strength</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend class="consult-heading" data-aos="fade-up">2. Select a Suitable Package</legend>
+                            <div class="row row-cols-1 row-cols-md-3 g-3">
+                                <div class="col" data-aos="zoom-in" data-aos-delay="0">
+                                    <input
+                                        class="btn-check"
+                                        type="radio"
+                                        name="package"
+                                        id="package-1"
+                                        value="Discover Session"
+                                        data-price="89" />
+                                    <label class="consult-choice" for="package-1">
+                                        <small class="text-uppercase fw-semibold">Starter</small
+                                        ><strong>Discover Session</strong><b class="consult-price">RM 89</b
+                                        ><span>30-min diet audit &amp; personalized grocery checklist.</span>
+                                    </label>
+                                </div>
+                                <div class="col" data-aos="zoom-in" data-aos-delay="100">
+                                    <input
+                                        class="btn-check"
+                                        type="radio"
+                                        name="package"
+                                        id="package-2"
+                                        value="Complete Blueprint"
+                                        data-price="220"
+                                        checked />
+                                    <label class="consult-choice" for="package-2">
+                                        <small class="text-uppercase fw-semibold">Most Popular</small
+                                        ><strong>Complete Blueprint</strong><b class="consult-price">RM 220</b
+                                        ><span>60-min consultation + custom 14-day meal &amp; workout plan.</span>
+                                    </label>
+                                </div>
+                                <div class="col" data-aos="zoom-in" data-aos-delay="200">
+                                    <input
+                                        class="btn-check"
+                                        type="radio"
+                                        name="package"
+                                        id="package-3"
+                                        value="4-Week Coaching"
+                                        data-price="490" />
+                                    <label class="consult-choice" for="package-3">
+                                        <small class="text-uppercase fw-semibold">Full Support</small
+                                        ><strong>4-Week Coaching</strong><b class="consult-price">RM 490</b
+                                        ><span>4 weekly check-ins + blood sugar/BP progress review.</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <section class="consult-details p-3 p-md-4" data-aos="fade-up" aria-labelledby="details-title">
+                            <h2 class="h5 mb-4" id="details-title">3. Choose Date, Time &amp; Details</h2>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="date">Preferred Date</label>
+                                    <input class="form-control" type="date" name="date" id="date" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="format">Session Format</label>
+                                    <select class="form-select" name="format" id="format">
+                                        <option>Online Video Consultation</option>
+                                        <option>In-studio Consultation</option>
+                                    </select>
+                                </div>
+                                <fieldset class="col-12" aria-describedby="selected-time">
+                                    <legend class="fs-6 mb-2">Available Time Slots</legend>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <span
+                                            ><input
+                                                class="btn-check"
+                                                type="radio"
+                                                name="time"
+                                                id="time-0"
+                                                value="09:30 AM" /><label class="consult-time" for="time-0"
+                                                ><span class="consult-time-check" aria-hidden="true">&#10003;</span
+                                                >09:30 AM</label
+                                            ></span
+                                        >
+                                        <span
+                                            ><input
+                                                class="btn-check"
+                                                type="radio"
+                                                name="time"
+                                                id="time-1"
+                                                value="11:00 AM"
+                                                checked /><label class="consult-time" for="time-1"
+                                                ><span class="consult-time-check" aria-hidden="true">&#10003;</span
+                                                >11:00 AM</label
+                                            ></span
+                                        >
+                                        <span
+                                            ><input
+                                                class="btn-check"
+                                                type="radio"
+                                                name="time"
+                                                id="time-2"
+                                                value="02:30 PM" /><label class="consult-time" for="time-2"
+                                                ><span class="consult-time-check" aria-hidden="true">&#10003;</span
+                                                >02:30 PM</label
+                                            ></span
+                                        >
+                                        <span
+                                            ><input
+                                                class="btn-check"
+                                                type="radio"
+                                                name="time"
+                                                id="time-3"
+                                                value="04:30 PM" /><label class="consult-time" for="time-3"
+                                                ><span class="consult-time-check" aria-hidden="true">&#10003;</span
+                                                >04:30 PM</label
+                                            ></span
+                                        >
+                                    </div>
+                                    <p class="consult-time-status" id="selected-time" role="status">
+                                        Selected time: <strong>11:00 AM</strong>
+                                    </p>
+                                </fieldset>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="name">Your Full Name*</label>
+                                    <input
+                                        class="form-control"
+                                        id="name"
+                                        name="name"
+                                        autocomplete="name"
+                                        placeholder="e.g., Aina Sofea"
+                                        required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="email">Email Address*</label>
+                                    <input
+                                        class="form-control"
+                                        type="email"
+                                        name="email"
+                                        id="email"
+                                        autocomplete="email"
+                                        placeholder="you@example.com"
+                                        required />
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <aside class="consult-summary" aria-labelledby="summary-title">
+                        <p class="text-uppercase small fw-semibold mb-1">Booking Checkout</p>
+                        <h2 class="h5" id="summary-title">Session Summary</h2>
+                        <dl class="consult-summary-list">
+                            <dt>Specialist</dt>
+                            <dd id="summary-specialist"></dd>
+                            <dt>Package</dt>
+                            <dd id="summary-package"></dd>
+                            <dt>Date &amp; Time</dt>
+                            <dd id="summary-datetime"></dd>
+                            <dt>Format</dt>
+                            <dd id="summary-format"></dd>
+                            <dt class="consult-total">Total Payable</dt>
+                            <dd class="consult-total" id="summary-total"></dd>
+                        </dl>
+                        <button class="btn btn-wellora w-100" type="submit">
+                            Confirm &amp; Check Out <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </aside>
+                </div>
+            </form>
+
+            <section class="container px-3 px-md-4" aria-labelledby="journey-title">
+                <div class="text-center mb-4">
+                    <p class="text-uppercase small mb-2">Your Consultation Journey</p>
+                    <h2 class="fw-bold" id="journey-title" data-aos="fade-up">What to Expect From Your Session</h2>
+                </div>
+                <div class="row row-cols-1 row-cols-md-3 g-3">
+                    <div class="col">
+                        <article class="consult-journey-card" data-aos="fade-up" data-aos-delay="0">
+                            <p class="small text-uppercase">Before Your Session</p>
+                            <h3 class="h5">Quick Lifestyle Intake</h3>
+                            <p class="mb-0">
+                                Right after checkout, you receive a short form to share your food preferences, daily
+                                schedule, and any blood sugar or blood pressure readings.
+                            </p>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="consult-journey-card" data-aos="fade-up" data-aos-delay="100">
+                            <p class="small text-uppercase">During Your Session</p>
+                            <h3 class="h5">Warm, Judgment-Free Guidance</h3>
+                            <p class="mb-0">
+                                Meet your nutritionist via video or in-studio to review realistic meal swaps, portion
+                                balance, and gentle exercise tailored to your age and lifestyle.
+                            </p>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="consult-journey-card" data-aos="fade-up" data-aos-delay="200">
+                            <p class="small text-uppercase">After Your Session</p>
+                            <h3 class="h5">Actionable Take-Home Plan</h3>
+                            <p class="mb-0">
+                                Receive a clear PDF summary, customized grocery checklist, and meal schedule you can
+                                follow alongside our free Wellora recipes.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <dialog class="booking-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+            <form id="checkout-form" class="dialog-content">
+                <header class="checkout-heading">
+                    <button type="button" class="dialog-close" data-close aria-label="Close checkout"></button>
+                    <p class="dialog-eyebrow">Booking Checkout</p>
+                    <h2 id="checkout-title">Complete Your Booking</h2>
+                </header>
+                <dl class="checkout-facts">
+                    <dt>Consultation</dt>
+                    <dd data-booking="package"></dd>
+                    <dt>Nutritionist</dt>
+                    <dd data-booking="specialist"></dd>
+                    <dt>Appointment</dt>
+                    <dd data-booking="datetime"></dd>
+                    <dt>Total Payable</dt>
+                    <dd data-booking="total"></dd>
+                </dl>
+                <div class="row g-3 checkout-fields">
+                    <div class="col-6">
+                        <label for="checkout-name" class="form-label">Full Name*</label>
+                        <input id="checkout-name" name="client" class="form-control" autocomplete="name" required />
+                    </div>
+                    <div class="col-6">
+                        <label for="checkout-email" class="form-label">Email for Receipt*</label>
+                        <input
+                            id="checkout-email"
+                            name="email"
+                            type="email"
+                            class="form-control"
+                            autocomplete="email"
+                            required />
+                    </div>
+                </div>
+                <fieldset class="checkout-payment">
+                    <legend>Select Payment Method</legend>
+                    <div class="checkout-methods">
+                        <label
+                            ><input type="radio" name="payment" value="Card" checked />
+                            <i class="fa-regular fa-credit-card" aria-hidden="true"></i> Card</label
+                        >
+                        <label
+                            ><input type="radio" name="payment" value="FPX Banking" />
+                            <i class="fa-solid fa-building-columns" aria-hidden="true"></i> FPX Banking</label
+                        >
+                        <label
+                            ><input type="radio" name="payment" value="DuitNow" />
+                            <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> DuitNow</label
+                        >
+                    </div>
+                </fieldset>
+                <div class="checkout-submit">
+                    <p class="dialog-mode">No payment is collected online.</p>
+                    <button class="btn btn-wellora w-100" type="submit">
+                        Review Booking · <span data-booking="total"></span> <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog class="booking-dialog" id="receipt-dialog" aria-labelledby="receipt-title">
+            <div class="dialog-content" id="booking-receipt">
+                <button type="button" class="dialog-close" data-close aria-label="Close confirmation"></button>
+                <header class="text-center">
+                    <span class="receipt-check" aria-hidden="true">&#10003;</span>
+                    <p class="dialog-eyebrow">Consultation Summary</p>
+                    <h2 id="receipt-title">Your Details Are Ready</h2>
+                    <p class="receipt-reference">
+                        Summary Ref: <strong data-booking="reference"></strong> · <span data-booking="payment"></span>
+                    </p>
+                </header>
+                <dl class="checkout-facts">
+                    <dt>Client</dt>
+                    <dd data-booking="client"></dd>
+                    <dt>Nutritionist</dt>
+                    <dd data-booking="specialist"></dd>
+                    <dt>Consultation</dt>
+                    <dd data-booking="package"></dd>
+                    <dt>Appointment</dt>
+                    <dd data-booking="datetime"></dd>
+                    <dt>Format</dt>
+                    <dd data-booking="format"></dd>
+                    <dt>Package Price</dt>
+                    <dd data-booking="total"></dd>
+                </dl>
+                <section class="checkout-note" aria-labelledby="receipt-next">
+                    <h3 id="receipt-next">What Happens Next?</h3>
+                    <ol>
+                        <li>Print or save this summary for your records.</li>
+                        <li>
+                            Prepare any questions or dietary notes you would want to discuss with your nutritionist.
+                        </li>
+                        <li>Explore the free Meal Planner.</li>
+                    </ol>
+                    <p class="dialog-mode">Contact Wellora to confirm your appointment.</p>
+                </section>
+                <div class="receipt-actions">
+                    <button class="btn btn-wellora" type="button" id="print-receipt">Print / Save Summary</button>
+                    <a class="btn btn-outline-wellora" href="mealplanner.html"
+                        >Start Free Meal Planner <span aria-hidden="true">→</span></a
+                    >
+                </div>
+            </div>
+        </dialog>
+
+        <footer class="footer py-5">
+            <div class="container">
+                <div class="row g-4 mb-4">
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <a
+                            class="footer-brand d-inline-flex align-items-center gap-2 fw-bold fst-italic"
+                            href="index.html">
+                            <img src="wellora-logo.svg" width="49" height="36" alt="" />
+                            WELLORA
+                        </a>
+                        <div class="footer-social d-flex gap-3 mt-3" role="group" aria-label="Wellora social links">
+                            <a href="#" aria-label="Instagram">
+                                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" aria-label="Email">
+                                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <h2 class="footer-title h6 mb-3">Quick Links</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="Home.html">Home</a></li>
+                            <li><a href="aboutus.html">About Us</a></li>
+                            <li><a href="healthyguide.html">Healthy Guide</a></li>
+                            <li><a href="services.html">Our Services</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <h2 class="footer-title h6 mb-3">Explore</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="healthyrecipes.html">Healthy Recipes</a></li>
+                            <li><a href="mealplanner.html">Meal Planner</a></li>
+                            <li><a href="consultation.html">Nutrition Consultation</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <h2 class="footer-title h6 mb-3">Support</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms &amp; Conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="copyright small mb-0">&copy; 2026 Wellora. All rights reserved.</p>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                let previousScrollY = window.scrollY;
+                let scrollingUp = false;
+
+                window.addEventListener(
+                    "scroll",
+                    () => {
+                        const scrollY = window.scrollY;
+                        if (scrollY !== previousScrollY) {
+                            scrollingUp = scrollY < previousScrollY;
+                            previousScrollY = scrollY;
+                        }
+                    },
+                    { passive: true }
+                );
+
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        for (const { target, isIntersecting } of entries) {
+                            // Reset offscreen elements immediately and skip entry motion going up.
+                            target.classList.toggle("aos-instant", !isIntersecting || scrollingUp);
+                            target.classList.toggle("aos-animate", isIntersecting);
+                        }
+                    },
+                    { rootMargin: "80px 0px" }
+                );
+
+                document.body.dataset.aosDuration = "1050";
+                document.body.dataset.aosEasing = "ease";
+                document.documentElement.classList.add("aos-ready");
+
+                for (const element of document.querySelectorAll("main [data-aos]")) {
+                    element.classList.add("aos-init");
+                    observer.observe(element);
+                }
+            }
+        </script>
+
+        <script>
+            const booking = document.getElementById("consultation-form");
+            const checkout = document.getElementById("checkout-dialog");
+            const receipt = document.getElementById("receipt-dialog");
+            const checkoutForm = document.getElementById("checkout-form");
+            let currentSummary;
+
+            function renderDialog(dialog, values) {
+                for (const field of dialog.querySelectorAll("[data-booking]")) {
+                    field.textContent = values[field.dataset.booking] || "";
+                }
+            }
+
+            const selectedTime = document.querySelector("#selected-time strong");
+
+            function updateSelectedTime() {
+                selectedTime.textContent = booking.elements.time.value;
+            }
+
+            booking.addEventListener("change", updateSelectedTime);
+            updateSelectedTime();
+
+            function updateSummary() {
+                const selections = new FormData(booking);
+                const selectedPackage = booking.querySelector('[name="package"]:checked');
+                const date = selections.get("date");
+                const summary = {
+                    specialist: selections.get("specialist"),
+                    package: selections.get("package"),
+                    datetime: date
+                        ? date + " · " + selections.get("time")
+                        : "Choose a date · " + selections.get("time"),
+                    format: selections.get("format"),
+                    total: "RM " + selectedPackage.dataset.price
+                };
+
+                currentSummary = summary;
+                for (const [key, value] of Object.entries(summary)) {
+                    document.getElementById("summary-" + key).textContent = value;
+                }
+            }
+
+            booking.addEventListener("input", updateSummary);
+            booking.addEventListener("change", updateSummary);
+            booking.addEventListener("submit", (event) => {
+                event.preventDefault();
+                updateSummary();
+                const client = new FormData(booking);
+                for (const key of ["name", "email"]) {
+                    checkoutForm.elements[key === "name" ? "client" : "email"].value = client.get(key);
+                }
+                renderDialog(checkout, currentSummary);
+                checkout.showModal();
+            });
+
+            checkoutForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+                const details = new FormData(checkoutForm);
+                const reference = "WLR-" + Date.now().toString(36).toUpperCase();
+                renderDialog(receipt, {
+                    ...currentSummary,
+                    client: details.get("client"),
+                    payment: details.get("payment"),
+                    reference
+                });
+                checkout.close();
+                receipt.showModal();
+            });
+
+            document.querySelectorAll("[data-close]").forEach((button) => {
+                button.addEventListener("click", () => button.closest("dialog").close());
+            });
+
+            document.getElementById("print-receipt").addEventListener("click", () => window.print());
+            updateSummary();
+        </script>
+    </body>
+</html>

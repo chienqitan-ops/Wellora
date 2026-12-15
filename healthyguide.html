@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Healthy Guide | Wellora</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&amp;family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="stylesheet" href="healthyguide.css" />
+    <style>
+      /* Keep the content visible if the AOS script cannot load. */
+      html:not(.aos-ready) main [data-aos] {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg py-3" aria-label="Main navigation">
+      <div class="container px-3 px-md-4">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fst-italic" href="index.html">
+          <img src="wellora-logo.svg" width="49" height="36" alt="" />
+          WELLORA
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mainMenu"
+          aria-controls="mainMenu"
+          aria-label="Open navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="offcanvas offcanvas-end" id="mainMenu" tabindex="-1" aria-labelledby="menuTitle">
+          <div class="offcanvas-header">
+            <h2 class="offcanvas-title h5" id="menuTitle">Menu</h2>
+            <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+
+          <div class="offcanvas-body align-items-lg-center">
+            <ul class="navbar-nav mx-lg-auto gap-lg-2 gap-xl-4">
+              <li class="nav-item">
+                <a class="nav-link" href="Home.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="aboutus.html">About Us</a>
+              </li>
+              <li class="nav-item dropdown nav-split d-flex flex-wrap align-items-center">
+                <a class="nav-link nav-section-link active" href="healthyguide.html" aria-current="page"
+                  >Healthy Guide</a
+                >
+                <button
+                  class="nav-link dropdown-toggle dropdown-toggle-split d-inline-flex align-items-center justify-content-center"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-controls="guideLinks"
+                  aria-label="Healthy Guide submenu"></button>
+                <ul class="dropdown-menu" id="guideLinks">
+                  <li><a class="dropdown-item" href="healthyrecipes.html">Healthy Recipes</a></li>
+                  <li><a class="dropdown-item" href="mealplanner.html">Weekly Meal Planner</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown nav-split d-flex flex-wrap align-items-center">
+                <a class="nav-link nav-section-link" href="services.html">Our Services</a>
+                <button
+                  class="nav-link dropdown-toggle dropdown-toggle-split d-inline-flex align-items-center justify-content-center"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-controls="servicesLinks"
+                  aria-label="Our Services submenu"></button>
+                <ul class="dropdown-menu" id="servicesLinks">
+                  <li>
+                    <a class="dropdown-item" href="consultation.html">Consultation</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="blog.html">Blog</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact Us</a>
+              </li>
+            </ul>
+
+            <a class="nav-link d-flex align-items-center gap-2 p-2 mt-2 mt-lg-0" href="#" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <span class="d-lg-none">Search</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero banner -->
+      <section
+        class="guide-hero position-relative overflow-hidden d-flex align-items-center text-center text-white py-5">
+        <img
+          class="hero-photo position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+          src="./Website%20Picture/pexels-105648863-10506640.jpg"
+          alt="" />
+
+        <div class="container position-relative">
+          <div class="row justify-content-center">
+            <div class="col-md-9 col-lg-7" data-aos="fade" data-aos-offset="0">
+              <h1 class="display-5 fw-bold mb-3">Healthy Guide</h1>
+              <p class="mb-4">
+                Discover nutritious recipes, practical eating tips, and personalized meal plans to build healthier daily
+                habits.
+              </p>
+
+              <div class="hero-buttons">
+                <a class="btn btn-wellora" href="healthyrecipes.html">Explore Recipes</a>
+                <a class="btn btn-cream" href="mealplanner.html">Explore Meal Planner</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="py-5">
+        <!-- About the Healthy Guide -->
+        <div class="container px-3 px-md-4">
+          <div class="row g-0">
+            <div class="col-12">
+              <section class="guide-about mb-5" id="about-guide" aria-labelledby="about-title">
+                <div class="about-image" data-aos="fade-right">
+                  <img
+                    class="about-photo"
+                    src="./Website Picture/pexels-elizabeth-zernetska-86424040-9001197.jpg"
+                    alt="A bowl of salmon, vegetables, and grains" />
+                </div>
+
+                <div class="about-copy">
+                  <h2 id="about-title" data-aos="fade-left" data-aos-delay="100">
+                    About the <span>Healthy Guide</span>
+                  </h2>
+
+                  <p class="about-description" data-aos="fade-left" data-aos-delay="200">
+                    The Healthy Guide offers nutritious recipes, practical nutrition tips and meal planning tools to
+                    help you make healthier food choices and build lasting eating habits.
+                  </p>
+
+                  <div class="about-benefits" data-aos="fade-up" data-aos-delay="300">
+                    <div class="guide-benefit">
+                      <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+                      <p>Balanced<br />Nutrition</p>
+                    </div>
+
+                    <div class="guide-benefit">
+                      <i class="fa-solid fa-dumbbell" aria-hidden="true"></i>
+                      <p>Healthy<br />Habits</p>
+                    </div>
+
+                    <div class="guide-benefit">
+                      <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                      <p>Better<br />Wellness</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recipe categories -->
+        <div class="container px-3 px-md-4">
+          <div class="row g-0">
+            <div class="col-12">
+              <section class="mb-5" id="healthy-recipes" aria-labelledby="recipes-title">
+                <div class="d-flex align-items-center gap-4 mb-4" data-aos="fade">
+                  <h2 class="fw-bold mb-0" id="recipes-title">Explore Healthy Recipes</h2>
+                  <hr class="section-line flex-grow-1 d-none d-md-block" />
+                </div>
+
+                <div class="row row-cols-2 row-cols-lg-4 g-3">
+                  <div class="col">
+                    <div class="card recipe-card h-100 overflow-hidden" data-aos="zoom-in-up" data-aos-delay="0">
+                      <img
+                        class="card-img-top object-fit-cover"
+                        src="./Website Picture/pexels-iwan-wasyl-3786626-5713458.jpg"
+                        alt="A balanced meal with toast, eggs, and salad" />
+                      <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h3 class="h6 mb-0">Balanced<br />Meals</h3>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col">
+                    <div class="card recipe-card h-100 overflow-hidden" data-aos="zoom-in-up" data-aos-delay="150">
+                      <img
+                        class="card-img-top object-fit-cover"
+                        src="./Website Picture/pexels-valeriya-842571.jpg"
+                        alt="A bowl of vegetables and greens" />
+                      <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h3 class="h6 mb-0">Weight<br />Management</h3>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col">
+                    <div class="card recipe-card h-100 overflow-hidden" data-aos="zoom-in-up" data-aos-delay="300">
+                      <img
+                        class="card-img-top object-fit-cover"
+                        src="./Website Picture/pexels-diego-silveira-675020766-17896269.jpg"
+                        alt="A bowl with avocado, vegetables, and grains" />
+                      <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h3 class="h6 mb-0">Diabetes<br />Friendly</h3>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col">
+                    <div class="card recipe-card h-100 overflow-hidden" data-aos="zoom-in-up" data-aos-delay="450">
+                      <img
+                        class="card-img-top object-fit-cover"
+                        src="./Website Picture/pexels-nicola-barts-7936952.jpg"
+                        alt="Toast topped with fried eggs" />
+                      <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        <h3 class="h6 mb-0">Quick &amp;<br />Easy</h3>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-center mt-4">
+                  <a class="btn btn-outline-wellora" href="healthyrecipes.html">Browse All Recipes</a>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly planner -->
+        <div class="container px-3 px-md-4">
+          <div class="row g-0">
+            <div class="col-12">
+              <section
+                class="planner-banner position-relative overflow-hidden d-flex align-items-center mb-5 text-white"
+                id="weekly-meal-planner"
+                aria-labelledby="planner-title">
+                <img
+                  class="planner-photo position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+                  src="./Website Picture/syh-wxSH2vo0si8-unsplash.jpg"
+                  alt="" />
+
+                <div class="container position-relative px-3 px-md-4 py-4">
+                  <div class="row justify-content-center justify-content-md-end">
+                    <div class="planner-copy col-md-6 text-center text-md-start" data-aos="fade-up">
+                      <h2 class="fw-bold mb-2" id="planner-title">Smart Weekly Planner</h2>
+                      <p class="mb-3">
+                        Get personalized meal plans based on your goals, dietary preferences and available time.
+                      </p>
+                      <a class="btn btn-wellora" href="mealplanner.html">Explore Meal Planner</a>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- Healthy eating articles -->
+        <div class="container px-3 px-md-4">
+          <div class="row g-0">
+            <div class="col-12">
+              <section id="healthy-eating" aria-labelledby="articles-title">
+                <h2 class="fw-bold mb-4" id="articles-title" data-aos="fade">Learn About Healthy Eating</h2>
+
+                <div class="row g-3 g-lg-4 text-center">
+                  <article class="col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <img
+                      class="article-photo w-100 rounded-3 object-fit-cover"
+                      src="./Website Picture/pexels-sule-1190008202-36471997.jpg"
+                      alt="A fruit and yogurt bowl" />
+                    <h3 class="h4 fw-semibold mt-3 mb-2">A Guide to<br />Balanced Nutrition</h3>
+                    <p class="mb-0 px-lg-4">
+                      Learn how to build balanced meals and get the essential nutrients your body needs.
+                    </p>
+                  </article>
+
+                  <article class="col-md-6" data-aos="fade-up" data-aos-delay="150">
+                    <img
+                      class="article-photo w-100 rounded-3 object-fit-cover"
+                      src="./Website Picture/pexels-sule-1190008202-36471999.jpg"
+                      alt="A plate with eggs, avocado, and cucumber" />
+                    <h3 class="h4 fw-semibold mt-3 mb-2">How to Plan<br />Healthy Meals</h3>
+                    <p class="mb-0 px-lg-4">
+                      Discover simple steps to plan nutritious and balanced meals for your daily routine.
+                    </p>
+                  </article>
+                </div>
+
+                <div class="text-center mt-4">
+                  <a class="btn btn-outline-wellora" href="#">Browse All Articles</a>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+      <div class="container">
+        <div class="row g-4 mb-4">
+          <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+            <a class="footer-brand d-inline-flex align-items-center gap-2 fw-bold fst-italic" href="Home.html">
+              <img src="wellora-logo.svg" width="49" height="36" alt="" />
+              WELLORA
+            </a>
+            <div class="footer-social d-flex gap-3 mt-3" role="group" aria-label="Wellora social links">
+              <a href="#" aria-label="Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="#" aria-label="Facebook">
+                <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="#" aria-label="Email">
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <h2 class="footer-title h6 mb-3">Quick Links</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="Home.html">Home</a></li>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="healthyguide.html">Healthy Guide</a></li>
+              <li><a href="#">Our Services</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <h2 class="footer-title h6 mb-3">Explore</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="healthyrecipes.html">Healthy Recipes</a></li>
+              <li><a href="mealplanner.html">Meal Planner</a></li>
+              <li><a href="#">Nutrition Consultation</a></li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+            <h2 class="footer-title h6 mb-3">Support</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="copyright small mb-0">&copy; 2026 Wellora. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const menu = document.getElementById("mainMenu");
+      const guideLinks = document.querySelectorAll("#guideLinks a");
+
+      for (const link of guideLinks) {
+        link.addEventListener("click", function () {
+          const mobileMenu = bootstrap.Offcanvas.getInstance(menu);
+          if (mobileMenu) {
+            mobileMenu.hide();
+          }
+        });
+      }
+    </script>
+    <script>
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let previousScrollY = window.scrollY;
+        let scrollingUp = false;
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            const scrollY = window.scrollY;
+            if (scrollY !== previousScrollY) {
+              scrollingUp = scrollY < previousScrollY;
+              previousScrollY = scrollY;
+            }
+          },
+          { passive: true }
+        );
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const { target, isIntersecting } of entries) {
+              // Reset offscreen elements immediately and skip entry motion going up.
+              target.classList.toggle("aos-instant", !isIntersecting || scrollingUp);
+              target.classList.toggle("aos-animate", isIntersecting);
+            }
+          },
+          { rootMargin: "80px 0px" }
+        );
+
+        document.body.dataset.aosDuration = "1050";
+        document.body.dataset.aosEasing = "ease";
+        document.documentElement.classList.add("aos-ready");
+
+        for (const element of document.querySelectorAll("main [data-aos], .footer [data-aos]")) {
+          element.classList.add("aos-init");
+          observer.observe(element);
+        }
+      }
+    </script>
+  </body>
+</html>
