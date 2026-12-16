@@ -181,6 +181,37 @@
                 }
             }
         </style>
+        <style>
+            #wellora-footer-accordion .accordion-button {
+                min-height: 44px;
+                padding: 0.55rem 0;
+                background: transparent;
+                color: inherit;
+                font: inherit;
+                box-shadow: none;
+            }
+
+            #wellora-footer-accordion .accordion-button::after {
+                filter: brightness(0) invert(1);
+            }
+
+            #wellora-footer-accordion .accordion-button:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: 3px;
+            }
+
+            @media (min-width: 768px) {
+                #wellora-footer-accordion .accordion-button {
+                    pointer-events: none;
+                }
+
+                #wellora-footer-accordion .accordion-collapse {
+                    height: auto !important;
+                    overflow: visible;
+                    transition: none;
+                }
+            }
+        </style>
     </head>
 
     <body>
@@ -531,7 +562,7 @@
 
         <footer class="site-footer">
             <div class="container px-0">
-                <div class="row g-0 footer-columns">
+                <div class="row g-0 footer-columns accordion" id="wellora-footer-accordion">
                     <div class="col-12">
                         <a
                             class="footer-brand d-inline-flex align-items-center gap-2 fw-bold fst-italic"
@@ -553,33 +584,81 @@
                         </div>
                     </div>
                     <section class="col-12">
-                        <h2>Quick Links</h2>
-                        <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="Aboutus.html">About Us</a></li>
-                            <li><a href="healthyguide.html">Healthy Guide</a></li>
-                            <li><a href="services.html">Our Services</a></li>
-                            <li><a href="blog.html">Blog</a></li>
-                            <li><a href="contact.html">Contact Us</a></li>
-                        </ul>
+                        <h2>
+                            <span class="d-none d-md-inline">Quick Links</span>
+                            <button
+                                class="accordion-button collapsed d-md-none"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#wellora-footer-quick-links"
+                                aria-expanded="false"
+                                aria-controls="wellora-footer-quick-links">
+                                Quick Links
+                            </button>
+                        </h2>
+                        <div
+                            id="wellora-footer-quick-links"
+                            class="accordion-collapse collapse d-md-block"
+                            data-bs-parent="#wellora-footer-accordion">
+                            <ul>
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="Aboutus.html">About Us</a></li>
+                                <li><a href="healthyguide.html">Healthy Guide</a></li>
+                                <li><a href="services.html">Our Services</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                                <li><a href="contact.html">Contact Us</a></li>
+                            </ul>
+                        </div>
                     </section>
 
                     <section class="col-12">
-                        <h2>Explore</h2>
-                        <ul>
-                            <li><a href="healthyrecipes.html">Healthy Recipes</a></li>
-                            <li><a href="mealplanner.html">Meal Planner</a></li>
-                            <li><a href="consultation.html">Nutrition Consultation</a></li>
-                        </ul>
+                        <h2>
+                            <span class="d-none d-md-inline">Explore</span>
+                            <button
+                                class="accordion-button collapsed d-md-none"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#wellora-footer-explore"
+                                aria-expanded="false"
+                                aria-controls="wellora-footer-explore">
+                                Explore
+                            </button>
+                        </h2>
+                        <div
+                            id="wellora-footer-explore"
+                            class="accordion-collapse collapse d-md-block"
+                            data-bs-parent="#wellora-footer-accordion">
+                            <ul>
+                                <li><a href="healthyrecipes.html">Healthy Recipes</a></li>
+                                <li><a href="mealplanner.html">Meal Planner</a></li>
+                                <li><a href="consultation.html">Nutrition Consultation</a></li>
+                            </ul>
+                        </div>
                     </section>
 
                     <section class="col-12">
-                        <h2>Support</h2>
-                        <ul>
-                            <li><a href="index.html#faq">FAQs</a></li>
-                            <li><a href="privacy.html">Privacy Policy</a></li>
-                            <li><a href="terms.html">Terms &amp; Conditions</a></li>
-                        </ul>
+                        <h2>
+                            <span class="d-none d-md-inline">Support</span>
+                            <button
+                                class="accordion-button collapsed d-md-none"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#wellora-footer-support"
+                                aria-expanded="false"
+                                aria-controls="wellora-footer-support">
+                                Support
+                            </button>
+                        </h2>
+                        <div
+                            id="wellora-footer-support"
+                            class="accordion-collapse collapse d-md-block"
+                            data-bs-parent="#wellora-footer-accordion">
+                            <ul>
+                                <li><a href="index.html#faq">FAQs</a></li>
+                                <li><a href="privacy.html">Privacy Policy</a></li>
+                                <li><a href="terms.html">Terms &amp; Conditions</a></li>
+                            </ul>
+                        </div>
                     </section>
                 </div>
             </div>
