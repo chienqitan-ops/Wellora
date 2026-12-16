@@ -11,6 +11,175 @@
             rel="stylesheet" />
         <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
         <link rel="stylesheet" href="blog.css" />
+        <style>
+            [data-wellora-search] {
+                min-width: 44px;
+                min-height: 44px;
+                border-radius: 999px;
+            }
+
+            [data-wellora-search]:hover,
+            [data-wellora-search][aria-expanded="true"] {
+                background: #e2e8cf;
+                color: #283618;
+            }
+
+            .wellora-search-dialog {
+                position: fixed;
+                inset: var(--wellora-search-top, 1rem) var(--wellora-search-right, 1rem) auto auto;
+                box-sizing: border-box;
+                width: min(44rem, calc(100% - 2rem));
+                max-height: calc(100dvh - var(--wellora-search-top, 1rem) - 1rem);
+                margin: 0;
+                padding: clamp(1rem, 3vw, 2rem);
+                border: 0;
+                border-radius: 1.35rem;
+                background: #fff;
+                color: #172611;
+                box-shadow: 0 12px 32px rgb(40 54 24 / 24%);
+                overscroll-behavior: contain;
+            }
+
+            .wellora-search-dialog::backdrop {
+                background: transparent;
+            }
+
+            .wellora-search-field {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                min-height: 48px;
+                padding-inline: 1rem;
+                border: 1px solid #809452;
+                border-radius: 1.1rem;
+            }
+
+            .wellora-search-field:focus-within {
+                outline: 2px solid #809452;
+                outline-offset: 2px;
+            }
+
+            .wellora-search-field input {
+                flex: 1;
+                min-width: 0;
+                padding-block: 0.7rem;
+                border: 0;
+                background: transparent;
+                color: inherit;
+                font-size: 1rem;
+                outline: 0;
+            }
+
+            .wellora-search-close {
+                min-width: 40px;
+                min-height: 44px;
+                padding: 0;
+                border: 0;
+                border-radius: 999px;
+                background: transparent;
+                color: inherit;
+                font-size: 1.35rem;
+            }
+
+            .wellora-search-popular h2 {
+                margin: 1rem 0 0.6rem;
+                font: 700 clamp(1.15rem, 2vw, 1.55rem) / 1.2 var(--serif, Georgia, serif);
+            }
+
+            .wellora-search-chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .wellora-search-chips button,
+            .wellora-search-all {
+                min-height: 44px;
+                padding: 0.5rem 0.9rem;
+                border: 0;
+                border-radius: 999px;
+                background: #e2e8cf;
+                color: inherit;
+            }
+
+            .wellora-search-status {
+                margin: 0.8rem 0 0;
+                font-size: 0.9rem;
+            }
+
+            .wellora-search-results {
+                margin: 0.8rem 0 0;
+                padding: 0;
+                border-block: 1px solid #d8ddce;
+                list-style: none;
+            }
+
+            .wellora-search-results li + li {
+                border-top: 1px solid #ecede8;
+            }
+
+            .wellora-search-results a {
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr) auto;
+                align-items: center;
+                gap: clamp(0.45rem, 2vw, 1rem);
+                padding: 0.6rem 0.2rem;
+                color: inherit;
+                text-decoration: none;
+            }
+
+            .wellora-search-icon,
+            .wellora-search-arrow {
+                display: grid;
+                place-items: center;
+                width: clamp(2rem, 5vw, 3rem);
+                height: clamp(2rem, 5vw, 3rem);
+                border-radius: 0.65rem;
+                background: #e9eedb;
+            }
+
+            .wellora-search-result-title {
+                display: block;
+                font: 700 clamp(0.95rem, 2vw, 1.35rem) / 1.2 var(--serif, Georgia, serif);
+                overflow-wrap: anywhere;
+            }
+
+            .wellora-search-results small {
+                font-size: 0.8rem;
+            }
+
+            .wellora-search-all {
+                width: 100%;
+                margin-top: 0.85rem;
+                border-radius: 0.65rem;
+                font: 700 1rem var(--serif, Georgia, serif);
+            }
+
+            .wellora-search-all i {
+                margin-inline-start: 0.35rem;
+            }
+
+            .wellora-search-dialog button:hover,
+            .wellora-search-results a:hover {
+                background: #dbe5c6;
+            }
+
+            .wellora-search-dialog :focus-visible:not(input) {
+                outline: 2px solid #606c38;
+                outline-offset: 2px;
+            }
+
+            .wellora-search-dialog [hidden] {
+                display: none !important;
+            }
+
+            @media (max-width: 575.98px) {
+                .wellora-search-dialog {
+                    right: 0.5rem;
+                    width: calc(100% - 1rem);
+                }
+            }
+        </style>
     </head>
     <body>
         <nav class="navbar navbar-expand-lg py-3" aria-label="Main navigation">
@@ -81,13 +250,15 @@
                             </li>
                         </ul>
 
-                        <a
+                        <button
+                            type="button"
                             class="nav-link d-flex align-items-center gap-2 p-2 mt-2 mt-lg-0"
-                            href="#article-search"
-                            aria-label="Search articles">
+                            aria-label="Search Wellora"
+                            aria-haspopup="dialog"
+                            data-wellora-search>
                             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                             <span class="d-lg-none">Search</span>
-                        </a>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -136,7 +307,7 @@
                 <p id="blog-empty" class="text-center mb-0" hidden>No articles match your search.</p>
                 <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 gy-md-5">
                     <div class="col" data-topic="healthy-eating" data-aos="fade-up" data-aos-delay="0">
-                        <article class="blog-card h-100">
+                        <article class="blog-card h-100" id="blog-story-balanced">
                             <img src="Img/Blog%20Img2.jpg" alt="" loading="lazy" width="800" height="360" />
                             <div class="blog-card-body">
                                 <p class="blog-tag">Healthy Eating</p>
@@ -169,7 +340,7 @@
                         </article>
                     </div>
                     <div class="col" data-topic="healthy-eating" data-aos="fade-up" data-aos-delay="100">
-                        <article class="blog-card h-100">
+                        <article class="blog-card h-100" id="blog-story-salmon">
                             <img src="Img/Blog%20Img3.jpeg" alt="" loading="lazy" width="800" height="360" />
                             <div class="blog-card-body">
                                 <p class="blog-tag">Healthy Eating</p>
@@ -203,7 +374,7 @@
                         </article>
                     </div>
                     <div class="col" data-topic="fitness" data-aos="fade-up" data-aos-delay="200">
-                        <article class="blog-card h-100">
+                        <article class="blog-card h-100" id="blog-story-walk">
                             <img src="Img/Blog%20Img4.jpg" alt="" loading="lazy" width="800" height="360" />
                             <div class="blog-card-body">
                                 <p class="blog-tag">Fitness</p>
@@ -236,7 +407,7 @@
                         </article>
                     </div>
                     <div class="col" data-topic="lifestyle" data-aos="fade-up" data-aos-delay="0">
-                        <article class="blog-card h-100">
+                        <article class="blog-card h-100" id="blog-story-prep">
                             <img src="Img/Blog%20Img5.jpeg" alt="" loading="lazy" width="800" height="360" />
                             <div class="blog-card-body">
                                 <p class="blog-tag">Lifestyle</p>
@@ -270,7 +441,7 @@
                         </article>
                     </div>
                     <div class="col" data-topic="fitness" data-aos="fade-up" data-aos-delay="100">
-                        <article class="blog-card h-100">
+                        <article class="blog-card h-100" id="blog-story-strength">
                             <img src="Img/Blog%20Img6.jpg" alt="" loading="lazy" width="800" height="360" />
                             <div class="blog-card-body">
                                 <p class="blog-tag">Fitness</p>
@@ -303,7 +474,7 @@
                         </article>
                     </div>
                     <div class="col" data-topic="lifestyle" data-aos="fade-up" data-aos-delay="200">
-                        <article class="blog-card h-100">
+                        <article class="blog-card h-100" id="blog-story-smoothie">
                             <img src="Img/Blog%20Img7.jpeg" alt="" loading="lazy" width="800" height="360" />
                             <div class="blog-card-body">
                                 <p class="blog-tag">Lifestyle</p>
@@ -586,6 +757,320 @@
                     dialog.scrollTop = 0;
                 });
             }
+        </script>
+        <script>
+            (() => {
+                const searchEntries = [
+                    ["Home", "index.html", "Page", "wellness start"],
+                    ["About Us", "Aboutus.html", "Page", "mission vision team"],
+                    ["Healthy Guide", "healthyguide.html", "Page", "health nutrition wellness tips"],
+                    [
+                        "Healthy Recipes",
+                        "healthyrecipes.html",
+                        "Page",
+                        "food cooking breakfast lunch dinner snacks drinks"
+                    ],
+                    ["Recipe Details", "healthyrecipesdetails.html", "Page", "ingredients cooking instructions"],
+                    ["Weekly Meal Planner", "mealplanner.html", "Page", "meal plan weekly calories"],
+                    ["Our Services", "services.html", "Page", "wellness services"],
+                    ["Nutrition Consultation", "consultation.html", "Page", "booking book appointment specialist"],
+                    ["Blog", "blog.html", "Page", "articles healthy eating fitness lifestyle"],
+                    ["Contact Us", "contact.html", "Page", "support email feedback enquiry"],
+                    ["Avocado Egg Toast", "healthyrecipesdetails.html#avocado-egg-toast", "Recipe", "breakfast"],
+                    [
+                        "Oatmeal Bowl With Berries",
+                        "healthyrecipesdetails.html#oatmeal-bowl-with-berries",
+                        "Recipe",
+                        "breakfast"
+                    ],
+                    [
+                        "Greek Yogurt With Fruits",
+                        "healthyrecipesdetails.html#greek-yogurt-with-fruits",
+                        "Recipe",
+                        "breakfast"
+                    ],
+                    ["Banana Pancakes", "healthyrecipesdetails.html#banana-pancakes", "Recipe", "breakfast"],
+                    ["Egg & Veggie Muffin", "healthyrecipesdetails.html#egg-veggie-muffin", "Recipe", "breakfast"],
+                    [
+                        "Wholegrain Breakfast Wrap",
+                        "healthyrecipesdetails.html#wholegrain-breakfast-wrap",
+                        "Recipe",
+                        "breakfast"
+                    ],
+                    ["Grilled Chicken Salad", "healthyrecipesdetails.html#grilled-chicken-salad", "Recipe", "lunch"],
+                    ["Quinoa Veggie Bowl", "healthyrecipesdetails.html#quinoa-veggie-bowl", "Recipe", "lunch"],
+                    [
+                        "Baked Salmon & Vegetables",
+                        "healthyrecipesdetails.html#baked-salmon-vegetables",
+                        "Recipe",
+                        "lunch"
+                    ],
+                    ["Healthy Fried Rice", "healthyrecipesdetails.html#healthy-fried-rice", "Recipe", "lunch"],
+                    ["Soba Noodle Bowl", "healthyrecipesdetails.html#soba-noodle-bowl", "Recipe", "lunch"],
+                    [
+                        "Stir-fried Tofu with Broccoli",
+                        "healthyrecipesdetails.html#stir-fried-tofu-with-broccoli",
+                        "Recipe",
+                        "lunch"
+                    ],
+                    ["Lemon Herb Chicken", "healthyrecipesdetails.html#lemon-herb-chicken", "Recipe", "dinner"],
+                    ["Garlic Shrimp Pasta", "healthyrecipesdetails.html#garlic-shrimp-pasta", "Recipe", "dinner"],
+                    ["Stuffed Bell Peppers", "healthyrecipesdetails.html#stuffed-bell-peppers", "Recipe", "dinner"],
+                    [
+                        "Mushroom Spinach Risotto",
+                        "healthyrecipesdetails.html#mushroom-spinach-risotto",
+                        "Recipe",
+                        "dinner"
+                    ],
+                    ["Beef & Veggie Stir-Fry", "healthyrecipesdetails.html#beef-veggie-stir-fry", "Recipe", "dinner"],
+                    ["Sweet Potato Bowl", "healthyrecipesdetails.html#sweet-potato-bowl", "Recipe", "dinner"],
+                    ["Oat Energy Balls", "healthyrecipesdetails.html#oat-energy-balls", "Recipe", "snacks"],
+                    ["Chia Pudding", "healthyrecipesdetails.html#chia-pudding", "Recipe", "snacks"],
+                    ["Apple & Peanut Butter", "healthyrecipesdetails.html#apple-peanut-butter", "Recipe", "snacks"],
+                    ["Veggie Sticks & Hummus", "healthyrecipesdetails.html#veggie-sticks-hummus", "Recipe", "snacks"],
+                    ["Dark Chocolate & Nuts", "healthyrecipesdetails.html#dark-chocolate-nuts", "Recipe", "snacks"],
+                    [
+                        "Baked Sweet Potato Chips",
+                        "healthyrecipesdetails.html#baked-sweet-potato-chips",
+                        "Recipe",
+                        "snacks"
+                    ],
+                    ["Green Smoothie", "healthyrecipesdetails.html#green-smoothie", "Recipe", "drinks"],
+                    ["Berry Yogurt Smoothie", "healthyrecipesdetails.html#berry-yogurt-smoothie", "Recipe", "drinks"],
+                    ["Mango Banana Smoothie", "healthyrecipesdetails.html#mango-banana-smoothie", "Recipe", "drinks"],
+                    ["Lemon Cucumber Water", "healthyrecipesdetails.html#lemon-cucumber-water", "Recipe", "drinks"],
+                    ["Carrot Orange Juice", "healthyrecipesdetails.html#carrot-orange-juice", "Recipe", "drinks"],
+                    ["Matcha Oat Latte", "healthyrecipesdetails.html#matcha-oat-latte", "Recipe", "drinks"],
+                    [
+                        "How Simple Balanced Meals Can Support Your Health",
+                        "blog.html#blog-story-balanced",
+                        "Article",
+                        "Healthy Eating"
+                    ],
+                    [
+                        "5 Easy Low-Sodium Cooking Tips for Healthy Blood Pressure",
+                        "blog.html#blog-story-salmon",
+                        "Article",
+                        "Healthy Eating"
+                    ],
+                    [
+                        "Why a 15-Minute Walk After Dinner Works Wonders",
+                        "blog.html#blog-story-walk",
+                        "Article",
+                        "Fitness"
+                    ],
+                    [
+                        "Building a Calm Weekly Meal Prep Routine in 30 Minutes",
+                        "blog.html#blog-story-prep",
+                        "Article",
+                        "Lifestyle"
+                    ],
+                    [
+                        "Gentle Strength Exercises for Joint Health & Active Aging",
+                        "blog.html#blog-story-strength",
+                        "Article",
+                        "Fitness"
+                    ],
+                    [
+                        "Hydration & Sleep: The Overlooked Pillars of Weight Control",
+                        "blog.html#blog-story-smoothie",
+                        "Article",
+                        "Lifestyle"
+                    ]
+                ];
+
+                const triggers = document.querySelectorAll("[data-wellora-search]");
+                const dialog = document.createElement("dialog");
+                dialog.className = "wellora-search-dialog";
+                dialog.id = "wellora-navbar-results";
+                dialog.setAttribute("aria-label", "Search Wellora");
+                dialog.innerHTML = `
+                    <div class="wellora-search-field">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" aria-label="Search Wellora" placeholder="Search recipes, plans, articles…" autofocus>
+                        <button type="button" class="wellora-search-close" aria-label="Close search">×</button>
+                    </div>
+                    <section class="wellora-search-popular">
+                        <h2>Popular Searches</h2>
+                        <div class="wellora-search-chips">
+                            <button type="button">Breakfast</button>
+                            <button type="button">Meal Planner</button>
+                            <button type="button">Nutrition</button>
+                        </div>
+                    </section>
+                    <p class="wellora-search-status" role="status" hidden></p>
+                    <ul class="wellora-search-results" aria-label="Search results"></ul>
+                    <button type="button" class="wellora-search-all">View All Results <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                `;
+                document.body.append(dialog);
+
+                const query = dialog.querySelector("input");
+                const popular = dialog.querySelector(".wellora-search-popular");
+                const status = dialog.querySelector('[role="status"]');
+                const results = dialog.querySelector("ul");
+                const allButton = dialog.querySelector(".wellora-search-all");
+                const normalize = (text) =>
+                    text
+                        .toLowerCase()
+                        .replace(/[^\p{L}\p{N}]+/gu, " ")
+                        .trim();
+                const index = searchEntries.map(([title, url, kind, keywords]) => ({
+                    title,
+                    url,
+                    kind,
+                    searchText: normalize([title, kind, keywords].join(" "))
+                }));
+                const suggested = ["Avocado Egg Toast", "Grilled Chicken Salad", "Weekly Meal Planner"].map((title) =>
+                    index.find((entry) => entry.title === title)
+                );
+                let expanded = false;
+                let opener;
+
+                function renderResults() {
+                    const term = normalize(query.value);
+                    const words = term.split(" ").filter(Boolean);
+                    let matches;
+                    if (words.length) {
+                        matches = index.filter((entry) => words.every((word) => entry.searchText.includes(word)));
+                        matches.sort(
+                            (a, b) =>
+                                Number(normalize(b.title).includes(term)) - Number(normalize(a.title).includes(term))
+                        );
+                    } else {
+                        matches = expanded ? index : suggested;
+                    }
+
+                    popular.hidden = Boolean(words.length);
+                    status.hidden = !words.length;
+                    status.textContent = matches.length
+                        ? `${matches.length} ${matches.length === 1 ? "result" : "results"}`
+                        : "No results found.";
+                    results.hidden = matches.length === 0;
+                    allButton.hidden = expanded || (words.length > 0 && matches.length <= 3);
+                    results.replaceChildren();
+
+                    for (const { title, url, kind } of expanded ? matches : matches.slice(0, 3)) {
+                        const item = document.createElement("li");
+                        const link = document.createElement("a");
+                        const icon = document.createElement("span");
+                        const text = document.createElement("span");
+                        const heading = document.createElement("strong");
+                        const type = document.createElement("small");
+                        const arrow = document.createElement("span");
+                        const isPlanner = url === "mealplanner.html";
+                        const glyph = isPlanner
+                            ? "fa-calendar-days"
+                            : { Recipe: "fa-utensils", Article: "fa-newspaper" }[kind] || "fa-file-lines";
+
+                        link.href = url;
+                        icon.className = "wellora-search-icon";
+                        icon.setAttribute("aria-hidden", "true");
+                        icon.innerHTML = `<i class="fa-solid ${glyph}"></i>`;
+                        heading.className = "wellora-search-result-title";
+                        heading.textContent = title;
+                        type.textContent = isPlanner ? "Wellness Planner" : kind;
+                        arrow.className = "wellora-search-arrow";
+                        arrow.setAttribute("aria-hidden", "true");
+                        arrow.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
+                        text.append(heading, type);
+                        link.append(icon, text, arrow);
+                        item.append(link);
+                        results.append(item);
+                    }
+                }
+
+                function positionSearch() {
+                    const navbar = opener.closest("nav");
+                    const anchor = opener.getBoundingClientRect();
+                    const wide = window.innerWidth >= 992;
+                    const top = wide ? anchor.bottom + 12 : (navbar?.getBoundingClientRect().bottom || 0) + 8;
+                    dialog.style.setProperty(
+                        "--wellora-search-top",
+                        `${Math.min(Math.max(top, 8), window.innerHeight / 3)}px`
+                    );
+                    dialog.style.setProperty(
+                        "--wellora-search-right",
+                        `${wide ? Math.max(16, window.innerWidth - anchor.right) : 16}px`
+                    );
+                }
+
+                query.addEventListener("input", () => {
+                    expanded = false;
+                    renderResults();
+                });
+                for (const chip of dialog.querySelectorAll(".wellora-search-chips button")) {
+                    chip.addEventListener("click", () => {
+                        query.value = chip.textContent.trim();
+                        expanded = false;
+                        renderResults();
+                        query.focus();
+                    });
+                }
+                allButton.addEventListener("click", () => {
+                    expanded = true;
+                    renderResults();
+                    results.querySelector("a")?.focus();
+                });
+                query.addEventListener("keydown", (event) => {
+                    if (event.key === "Enter" && !allButton.hidden) allButton.click();
+                });
+                dialog.querySelector(".wellora-search-close").addEventListener("click", () => dialog.close());
+                dialog.addEventListener("keydown", (event) => {
+                    if (event.key === "Escape") {
+                        event.preventDefault();
+                        dialog.close();
+                    }
+                });
+                dialog.addEventListener("click", (event) => {
+                    if (event.target !== dialog) return;
+                    const box = dialog.getBoundingClientRect();
+                    if (
+                        event.clientX < box.left ||
+                        event.clientX > box.right ||
+                        event.clientY < box.top ||
+                        event.clientY > box.bottom
+                    )
+                        dialog.close();
+                });
+                results.addEventListener("click", (event) => {
+                    if (
+                        event.target.closest("a") &&
+                        !event.ctrlKey &&
+                        !event.metaKey &&
+                        !event.shiftKey &&
+                        !event.altKey
+                    )
+                        dialog.close();
+                });
+                dialog.addEventListener("close", () => opener.setAttribute("aria-expanded", "false"));
+                window.addEventListener("resize", () => {
+                    if (dialog.open) positionSearch();
+                });
+
+                for (const trigger of triggers) {
+                    trigger.setAttribute("aria-controls", dialog.id);
+                    trigger.setAttribute("aria-expanded", "false");
+                    trigger.addEventListener("click", () => {
+                        opener = trigger;
+                        query.value = "";
+                        expanded = false;
+                        renderResults();
+                        const open = () => {
+                            positionSearch();
+                            trigger.setAttribute("aria-expanded", "true");
+                            dialog.showModal();
+                        };
+                        const menu = trigger.closest(".offcanvas.show");
+                        const offcanvas = menu && window.bootstrap?.Offcanvas.getInstance(menu);
+                        if (offcanvas) {
+                            menu.addEventListener("hidden.bs.offcanvas", open, { once: true });
+                            offcanvas.hide();
+                        } else {
+                            open();
+                        }
+                    });
+                }
+            })();
         </script>
     </body>
 </html>
