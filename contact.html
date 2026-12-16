@@ -393,7 +393,7 @@
                                 <h2 class="text-white mb-2">Submit an Enquiry or Feedback</h2>
                                 <p class="enquiry-sub">Enter your name, email address, and message below.</p>
 
-                                <form action="#">
+                                <form id="contact-enquiry-form" action="#">
                                     <div class="row gx-3 gy-3">
                                         <div class="col-md-6 col-12">
                                             <label class="form-label" for="contact-name">Your Name *</label>
@@ -437,9 +437,10 @@
                                         </div>
 
                                         <div class="col-12 enquiry-submit">
-                                            <label for="enquiry-sent-toggle" class="btn btn-cream mb-0">
-                                                Submit Enquiry <i class="fa-solid fa-arrow-right"></i>
-                                            </label>
+                                            <button type="submit" class="btn btn-cream mb-0" disabled>
+                                                Submit Enquiry
+                                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                            </button>
                                         </div>
                                     </div>
                                 </form>
@@ -512,11 +513,11 @@
                         <i class="fa-solid fa-check"></i>
                     </div>
 
-                    <p class="modal-eyebrow mb-1">ENQUIRY RECEIVED</p>
-                    <h3 class="modal-heading mb-2">Thank You for Reaching Out!</h3>
+                    <p class="modal-eyebrow mb-1">ENQUIRY PREVIEW</p>
+                    <h3 class="modal-heading mb-2">Your enquiry is ready</h3>
                     <p class="modal-desc mb-4">
-                        Your message has been sent to the <strong>Wellora Community Team</strong>. Our dietitian support
-                        desk will reply to your email within 1 business day.
+                        This form checks your details. To send your enquiry, email
+                        <a href="mailto:hello@wellorahealth.com">hello@wellorahealth.com</a>.
                     </p>
 
                     <label for="enquiry-sent-toggle" class="btn btn-wellora w-100 mb-0"> Done </label>
@@ -979,6 +980,32 @@
                         }
                     });
                 }
+            })();
+        </script>
+        <script>
+            (() => {
+                const form = document.querySelector("#contact-enquiry-form");
+                const name = form.querySelector("#contact-name");
+                const message = form.querySelector("#contact-message");
+                const submit = form.querySelector('button[type="submit"]');
+                const confirmation = document.querySelector("#enquiry-sent-toggle");
+
+                function enquiryIsValid() {
+                    return form.matches(":valid") && name.value.trim() !== "" && message.value.trim() !== "";
+                }
+
+                function updateSubmitButton() {
+                    submit.disabled = !enquiryIsValid();
+                }
+
+                form.addEventListener("input", updateSubmitButton);
+                form.addEventListener("change", updateSubmitButton);
+                window.addEventListener("pageshow", updateSubmitButton);
+                form.addEventListener("submit", (event) => {
+                    event.preventDefault();
+                    if (enquiryIsValid()) confirmation.checked = true;
+                });
+                updateSubmitButton();
             })();
         </script>
     </body>
